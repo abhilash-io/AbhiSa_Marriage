@@ -145,7 +145,7 @@ export default function CouplePatrika({ phase }) {
               <p className="patrika-verse">
                 {isMarried
                   ? 'Thank you for showering your love, laughter, and sacred blessings across Tilakotsav, Haldi & Mehndi, the Barat, Brahm Muhurat Phere, and Bidai. Your warmth will be cherished forever.'
-                  : 'Your presence, laughter, and blessings will make every sacred moment unforgettable — from Tilakotsav at Gayatri Nagar to the grand Barat, Brahm Muhurat Phere, and Bidai at Shradha Marriage Garden.'}
+                  : 'Your presence, laughter, and blessings will make every sacred moment unforgettable, from Tilakotsav at Gayatri Nagar to the grand Barat, Brahm Muhurat Phere, and Bidai at Shradha Marriage Garden.'}
               </p>
 
               <div className="patrika-mini-schedule">

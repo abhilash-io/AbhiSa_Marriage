@@ -138,7 +138,7 @@ export default function EventsTimeline({ phase }) {
     <section id="functions" className="events-section">
       <div className="section-header">
         <span className="section-eyebrow">
-          {isMarried ? 'Cherished Memories • 26–29 January 2027' : 'Wedding Itinerary • 26–29 January 2027'}
+          {isMarried ? 'Cherished Memories • 26 to 29 January 2027' : 'Wedding Itinerary • 26 to 29 January 2027'}
         </span>
         <h2 className="section-title">
           {isMarried ? 'Celebrations We Shared Together' : 'Sacred Wedding Ceremonies'}

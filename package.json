@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "शुभ विवाह निमंत्रण — अभिलाष साहू संग सरोज साहू (26–29 जनवरी 2027)",
+  "description": "शुभ विवाह निमंत्रण - अभिलाष साहू संग सरोज साहू (26-29 जनवरी 2027)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

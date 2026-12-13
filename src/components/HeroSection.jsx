@@ -109,7 +109,7 @@ export default function HeroSection({ scrollY, phase }) {
             <div className="married-status-banner" role="status">
               <div className="married-status-badge">💍 Happily Married • 29 January 2027 ✨</div>
               <p className="married-status-sub">
-                Day {marriedDays} of blissful togetherness — thank you for blessing our new beginning! 🙏❤️
+                Day {marriedDays} of blissful togetherness! Thank you for blessing our new beginning! 🙏❤️
               </p>
             </div>
           ) : (

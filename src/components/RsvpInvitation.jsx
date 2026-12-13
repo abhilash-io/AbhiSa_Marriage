@@ -225,7 +225,7 @@ export default function RsvpInvitation({ phase }) {
             </h3>
             <p className="rsvp-subquestion">
               {isMarried
-                ? 'Our celebrations concluded joyfully on 29 January 2027 — your presence and good wishes mean the world to our families.'
+                ? 'Our celebrations concluded joyfully on 29 January 2027. Your presence and good wishes mean the world to our families.'
                 : 'We would be honoured to welcome you across Tilakotsav (26 Jan, 7:00 PM), Haldi & Mehndi (27 Jan), Barat Prasthan (28 Jan, 6:00 PM), and Brahm Muhurat Phere & Bidai (29 Jan 2027).'}
             </p>
 
@@ -307,11 +307,11 @@ export default function RsvpInvitation({ phase }) {
                 <>
                   Thank you wholeheartedly, <strong>{cleanName}</strong>, for your warm love, blessings, and wishes as{' '}
                   <strong>{COUPLE.groom}</strong> &amp; <strong>{COUPLE.bride}</strong> embark on their happily
-                  married life! 🌸💍✨ Your kindness made 26–29 January 2027 truly unforgettable! 🙏❤️
+                  married life! 🌸💍✨ Your kindness made 26 to 29 January 2027 truly unforgettable! 🙏❤️
                 </>
               ) : (
                 <>
-                  We are truly delighted to celebrate with you! 🌸🪔 Get ready for four unforgettable days —{' '}
+                  We are truly delighted to celebrate with you! 🌸🪔 Get ready for four unforgettable days:{' '}
                   <strong>Tilakotsav</strong> (26 Jan, 7:00 PM at Gayatri Nagar),{' '}
                   <strong>Haldi &amp; Mehndi</strong> (27 Jan), <strong>Barat Prasthan</strong> (28 Jan, 6:00 PM),
                   and <strong>Brahm Muhurat Phere &amp; Bidai</strong> (29 Jan 2027) at{' '}

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-// Raga Bhupali (Sa Re Ga Pa Dha Sa') in C# — serene, devotional, auspicious mangalik notes
+// Raga Bhupali (Sa Re Ga Pa Dha Sa') in C#: serene, devotional, auspicious mangalik notes
 const BHUPALI_PHRASE = [
   277.18, // Sa
   311.13, // Re

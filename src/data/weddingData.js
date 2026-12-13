@@ -17,7 +17,7 @@ export const COUPLE = {
   tagline: 'Two souls, two loving families, and four unforgettable days of sacred celebration.',
   postWeddingTagline:
     'Happily Married! Thank you from the bottom of our hearts for your love, presence, and blessings.',
-  dateSpan: '26 – 29 January 2027',
+  dateSpan: '26 to 29 January 2027',
 };
 
 // Tilak starts 26 Jan 7:00 PM; Bidai finishes on 29 Jan 2027 (after 29 Jan, wedding is complete)
@@ -59,7 +59,7 @@ export const VENUES = {
     address: 'Shradha Marriage Garden, Bypass Road, Itaura, Rewa (M.P.)',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Shradha%20Marriage%20Garden%20Bypass%20Road%20Itaura%20Rewa%20Madhya%20Pradesh',
-    functionsNote: 'Barat (6:00 PM), Brahm Muhurat Phere & Bidai (28–29 Jan 2027)',
+    functionsNote: 'Barat (6:00 PM), Brahm Muhurat Phere & Bidai (28 to 29 Jan 2027)',
   },
 };
 
@@ -180,14 +180,14 @@ export const getPersuasionStages = (name, isMarried = false) =>
         {
           emoji: '🥺💔',
           title: `Wait, ${name}… really?!`,
-          message: `Abhilash & Saroj’s celebration without you, ${name}? Who is going to light up the Barat dance floor at 6:00 PM on 28 January?! Please reconsider — you truly should come! 💃🥁`,
+          message: `Abhilash & Saroj’s celebration without you, ${name}? Who is going to light up the Barat dance floor at 6:00 PM on 28 January?! Please reconsider, you truly should come! 💃🥁`,
           yesLabel: 'Okay, I’m Coming! 🎉',
           noLabel: 'Still No 😔',
         },
         {
           emoji: '🍮💛',
           title: `Think of Tilakotsav & Haldi, ${name}!`,
-          message: `Tilakotsav starts at 7:00 PM till your arrival on 26 Jan, Haldi & Mehndi glow on 27 Jan, and endless sweets await! Don’t miss out, ${name} — say Yes! 🙏✨`,
+          message: `Tilakotsav starts at 7:00 PM till your arrival on 26 Jan, Haldi & Mehndi glow on 27 Jan, and endless sweets await! Don’t miss out, ${name}, say Yes! 🙏✨`,
           yesLabel: 'Count Me In! 🥳',
           noLabel: 'Can’t Make It 😢',
         },
@@ -210,7 +210,7 @@ export const getDodgeMessages = (name, isMarried = false) =>
     : [
         `Nice try, ${name}! 😉 Even the "No" button insists you come celebrate with us! 🎉`,
         `Too quick for you, ${name}! 🏃💨 Your spot in the 6:00 PM Barat is already reserved! 🥁❤️`,
-        `Oops, missed it! 😄 Looks like destiny wants you at Shradha Marriage Garden — tap Yes! 🪷✨`,
+        `Oops, missed it! 😄 Looks like destiny wants you at Shradha Marriage Garden, tap Yes! 🪷✨`,
         `No excuses allowed, ${name}! 💐 Abhilash & Saroj are waiting to welcome you!`,
-        `Every road leads to Rewa on 26–29 Jan 2027, ${name}! 🎊 Tap that golden Yes button! ❤️`,
+        `Every road leads to Rewa on 26 to 29 Jan 2027, ${name}! 🎊 Tap that golden Yes button! ❤️`,
       ];
