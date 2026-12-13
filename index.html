@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AbhiSa — Abhilash Sahu ❤️ Saroj Sahu (26–29 January 2027)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/index.css" />
+    <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (async function bootWeddingApp() {
+        const files = [
+          './src/data/rashiSky.js',
+          './src/data/weddingData.js',
+          './src/components/WeddingIcons.jsx',
+          './src/components/Scene3DBackground.jsx',
+          './src/components/DharmikMusic.jsx',
+          './src/components/EnvelopeIntro.jsx',
+          './src/components/HeroSection.jsx',
+          './src/components/CouplePatrika.jsx',
+          './src/components/EventsTimeline.jsx',
+          './src/components/VenuesSection.jsx',
+          './src/components/RsvpInvitation.jsx',
+          './src/components/BlessingsFooter.jsx',
+          './src/App.jsx',
+        ];
+
+        try {
+          const sources = await Promise.all(
+            files.map(async (path) => {
+              const res = await fetch(path);
+              if (!res.ok) throw new Error('Failed to load ' + path);
+              let text = await res.text();
+              text = text.replace(/^import\s+[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '');
+              text = text.replace(/^export\s+default\s+/gm, '');
+              text = text.replace(/^export\s+(?=(?:const|let|var|function|class)\b)/gm, '');
+              return '// --- ' + path + ' ---\n' + text;
+            })
+          );
+
+          const prelude = 'const { useState, useEffect, useRef, useCallback, useMemo, Fragment } = React;\n';
+          const mount = '\nReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));';
+          const combined = prelude + sources.join('\n\n') + mount;
+          const compiled = Babel.transform(combined, {
+            presets: [['react', { runtime: 'classic' }]],
+          }).code;
+          new Function(compiled)();
+        } catch (err) {
+          document.getElementById('root').innerHTML =
+            '<div style="padding:40px;color:#fff;font-family:sans-serif"><h2>Unable to load invitation</h2><pre>' +
+            String(err) +
+            '</pre></div>';
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "abhisa-marriage",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "शुभ विवाह निमंत्रण — अभिलाष साहू संग सरोज साहू (26–29 जनवरी 2027)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}
