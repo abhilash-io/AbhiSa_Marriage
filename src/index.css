@@ -142,19 +142,29 @@ button {
   font-weight: 700;
   color: var(--gold-300);
   letter-spacing: 0.06em;
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.envelope-top-note.note-hidden {
+  opacity: 0;
+  transform: translateY(-20px);
 }
 
 .lifafa-wrapper {
   position: relative;
   width: min(500px, 100%);
-  height: 330px;
+  height: 320px;
   cursor: pointer;
   transform-style: preserve-3d;
-  transition: transform 0.35s ease;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.lifafa-wrapper:hover {
+.lifafa-wrapper:not(.is-open):hover {
   transform: translateY(-4px) rotateX(3deg);
+}
+
+.lifafa-wrapper.is-open {
+  transform: translateY(96px);
 }
 
 .lifafa-back {
@@ -168,28 +178,28 @@ button {
 
 .lifafa-inner-letter {
   position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 14px;
-  height: 280px;
-  border-radius: 14px;
-  background: linear-gradient(165deg, #2d0c1a 0%, #16060d 100%);
-  border: 1.5px solid rgba(246, 226, 122, 0.6);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6);
-  padding: 22px 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  min-height: 270px;
+  border-radius: 16px;
+  background: linear-gradient(165deg, #320e1e 0%, #17060e 100%);
+  border: 1.5px solid rgba(246, 226, 122, 0.65);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  padding: 24px 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2;
   opacity: 0;
-  transform: translateY(10px) scale(0.96);
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s, opacity 0.45s ease 0.22s;
+  transform: translateY(12px) scale(0.95);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.45s ease 0.2s;
   overflow: hidden;
 }
 
 .lifafa-wrapper.is-open .lifafa-inner-letter {
   opacity: 1;
-  transform: translateY(-108px) scale(1);
+  transform: translateY(-195px) scale(1);
   z-index: 6;
 }
 
@@ -273,6 +283,11 @@ button {
   position: relative;
   z-index: 2;
   text-align: center;
+  transition: opacity 0.45s ease;
+}
+
+.lifafa-front-shloka.is-dimmed {
+  opacity: 0.5;
 }
 
 .lifafa-shloka-line {
@@ -362,6 +377,11 @@ button {
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--gold-300);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-tap-hint.hint-shifted {
+  transform: translateY(104px);
 }
 
 /* ===================================================
@@ -1131,7 +1151,7 @@ button {
 
 .music-corner-btn {
   position: fixed;
-  right: 16px;
+  left: 16px;
   bottom: 16px;
   z-index: 60;
   display: inline-flex;
@@ -1701,11 +1721,15 @@ button {
 
 @media (max-width: 680px) {
   .lifafa-wrapper {
-    height: 300px;
+    height: 290px;
+  }
+
+  .lifafa-wrapper.is-open {
+    transform: translateY(84px);
   }
 
   .lifafa-flap {
-    height: 148px;
+    height: 146px;
   }
 
   .lifafa-seal {
@@ -1715,11 +1739,18 @@ button {
   }
 
   .lifafa-inner-letter {
-    height: 260px;
+    left: 12px;
+    right: 12px;
+    min-height: 255px;
+    padding: 18px 14px;
   }
 
   .lifafa-wrapper.is-open .lifafa-inner-letter {
-    transform: translateY(-92px) scale(1);
+    transform: translateY(-165px) scale(1);
+  }
+
+  .envelope-tap-hint.hint-shifted {
+    transform: translateY(90px);
   }
 
   .hero-arch-card {
