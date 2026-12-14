@@ -61,41 +61,68 @@ export default function RsvpInvitation({ phase }) {
     const noRect = noBtn.getBoundingClientRect();
     const yesRect = yesBtn ? yesBtn.getBoundingClientRect() : null;
 
-    const pad = 14;
-    const maxX = Math.max(pad, arenaRect.width - noRect.width - pad);
-    const maxY = Math.max(pad, arenaRect.height - noRect.height - pad);
+    const pad = 12;
+    const nw = noRect.width || 110;
+    const nh = noRect.height || 46;
+    const arenaW = arenaRect.width;
+    const arenaH = arenaRect.height;
+
+    if (!yesRect) {
+      const x = pad + Math.random() * Math.max(0, arenaW - nw - pad * 2);
+      const y = pad + Math.random() * Math.max(0, arenaH - nh - pad * 2);
+      setNoPos({ x, y });
+      setDodgeCount((d) => d + 1);
+      setShakeKey((k) => k + 1);
+      return;
+    }
+
+    // Relative bounds of the Yes button inside the arena (includes CSS scale transform)
+    const yx = yesRect.left - arenaRect.left;
+    const yy = yesRect.top - arenaRect.top;
+    const yw = yesRect.width;
+    const yh = yesRect.height;
+    const gap = 18;
+
+    // Build strictly non-overlapping safe rectangles around the Yes button
+    const rawZones = [
+      // Above Yes
+      { minX: pad, maxX: arenaW - nw - pad, minY: pad, maxY: yy - gap - nh },
+      // Below Yes
+      { minX: pad, maxX: arenaW - nw - pad, minY: yy + yh + gap, maxY: arenaH - nh - pad },
+      // Left of Yes
+      { minX: pad, maxX: yx - gap - nw, minY: pad, maxY: arenaH - nh - pad },
+      // Right of Yes
+      { minX: yx + yw + gap, maxX: arenaW - nw - pad, minY: pad, maxY: arenaH - nh - pad },
+    ];
+
+    const validZones = rawZones.filter((z) => z.maxX >= z.minX && z.maxY >= z.minY);
 
     let bestX = pad;
     let bestY = pad;
 
-    for (let attempt = 0; attempt < 24; attempt++) {
-      const candidateX = pad + Math.random() * (maxX - pad);
-      const candidateY = pad + Math.random() * (maxY - pad);
-
-      let overlapsYes = false;
-      if (yesRect) {
-        const yx = yesRect.left - arenaRect.left;
-        const yy = yesRect.top - arenaRect.top;
-        const buffer = 18;
-        const horizOverlap =
-          candidateX < yx + yesRect.width + buffer && candidateX + noRect.width + buffer > yx;
-        const vertOverlap =
-          candidateY < yy + yesRect.height + buffer && candidateY + noRect.height + buffer > yy;
-        overlapsYes = horizOverlap && vertOverlap;
+    if (validZones.length > 0) {
+      let bestDist = -1;
+      for (let attempt = 0; attempt < 24; attempt++) {
+        const zone = validZones[Math.floor(Math.random() * validZones.length)];
+        const cx = zone.minX + Math.random() * (zone.maxX - zone.minX);
+        const cy = zone.minY + Math.random() * (zone.maxY - zone.minY);
+        const dist = noPos ? Math.hypot(cx - noPos.x, cy - noPos.y) : 999;
+        if (dist > 85) {
+          bestX = cx;
+          bestY = cy;
+          bestDist = dist;
+          break;
+        }
+        if (dist > bestDist) {
+          bestDist = dist;
+          bestX = cx;
+          bestY = cy;
+        }
       }
-
-      const farFromCurrent =
-        !noPos || Math.hypot(candidateX - noPos.x, candidateY - noPos.y) > 65;
-
-      if (!overlapsYes && farFromCurrent) {
-        bestX = candidateX;
-        bestY = candidateY;
-        break;
-      }
-      if (!overlapsYes) {
-        bestX = candidateX;
-        bestY = candidateY;
-      }
+    } else {
+      // Fallback: place at farthest corner from Yes center
+      bestX = yx + yw / 2 > arenaW / 2 ? pad : Math.max(pad, arenaW - nw - pad);
+      bestY = yy + yh / 2 > arenaH / 2 ? pad : Math.max(pad, arenaH - nh - pad);
     }
 
     setNoPos({ x: bestX, y: bestY });
@@ -105,9 +132,10 @@ export default function RsvpInvitation({ phase }) {
 
   useEffect(() => {
     if (isRunaway && !noPos) {
+      // Wait for Yes scale transition & arena height expansion before calculating safe bounds
       const timer = setTimeout(() => {
         moveNoButton();
-      }, 40);
+      }, 280);
       return () => clearTimeout(timer);
     }
   }, [isRunaway, noPos, moveNoButton]);
@@ -131,7 +159,8 @@ export default function RsvpInvitation({ phase }) {
     noCount > 0 && noCount <= persuasionStages.length ? persuasionStages[noCount - 1] : null;
 
   const activeDodgeMsg = dodgeMessages[(dodgeCount > 0 ? dodgeCount - 1 : 0) % dodgeMessages.length];
-  const yesScale = Math.min(1.28, 1 + noCount * 0.08);
+  const isCompactScreen = typeof window !== 'undefined' && window.innerWidth < 560;
+  const yesScale = Math.min(isCompactScreen ? 1.1 : 1.2, 1 + noCount * (isCompactScreen ? 0.035 : 0.06));
 
   return (
     <section id="rsvp" className="rsvp-section">
@@ -194,7 +223,7 @@ export default function RsvpInvitation({ phase }) {
                     setGuestName(e.target.value);
                     if (nameError) setNameError(false);
                   }}
-                  placeholder="Enter your name (e.g. Rahul Sharma)"
+                  placeholder="Enter your name..."
                   aria-label="Enter your name"
                   className="name-start-input"
                 />

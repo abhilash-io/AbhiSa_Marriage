@@ -1326,13 +1326,15 @@ button {
 }
 
 .rsvp-mood-orb {
-  width: 84px;
-  height: 84px;
+  width: 92px;
+  height: 92px;
   margin: 0 auto 16px;
   border-radius: 999px;
   display: grid;
   place-items: center;
-  font-size: 2rem;
+  font-size: 1.45rem;
+  line-height: 1;
+  white-space: nowrap;
   background: radial-gradient(circle, rgba(246, 226, 122, 0.2), rgba(217, 56, 30, 0.16));
   border: 1.5px solid rgba(246, 226, 122, 0.45);
   box-shadow: 0 12px 32px rgba(212, 175, 55, 0.24);
@@ -1487,16 +1489,17 @@ button {
 }
 
 .rsvp-arena.runaway-active {
-  min-height: 240px;
+  min-height: 300px;
 }
 
 .rsvp-btn-yes {
   position: relative;
   z-index: 3;
-  padding: 14px 28px;
+  max-width: 92%;
+  padding: 13px 24px;
   border-radius: 999px;
   border: none;
-  font-size: 1rem;
+  font-size: clamp(0.88rem, 3.6vw, 1rem);
   font-weight: 800;
   color: #1a070c;
   background: linear-gradient(135deg, #fff2b2 0%, #f6e27a 42%, #2ecc71 140%);
@@ -1766,7 +1769,18 @@ button {
   }
 
   .rsvp-3d-shell {
-    padding: 32px 18px;
+    padding: 30px 16px;
+  }
+
+  .rsvp-arena.runaway-active {
+    min-height: 320px;
+  }
+
+  .music-corner-btn {
+    left: 12px;
+    bottom: 12px;
+    padding: 7px 12px;
+    font-size: 0.76rem;
   }
 
   .vip-pass-top {
