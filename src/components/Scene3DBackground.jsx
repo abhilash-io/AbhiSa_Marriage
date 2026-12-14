@@ -106,6 +106,21 @@ export default function Scene3DBackground({ scrollProgress }) {
     };
 
     let t = 0;
+    let shootingStar = null;
+
+    const spawnShootingStar = () => {
+      const startX = Math.random() * width * 0.7 + width * 0.15;
+      const startY = Math.random() * height * 0.32 + 20;
+      shootingStar = {
+        x: startX,
+        y: startY,
+        vx: (Math.random() > 0.5 ? 1 : -1) * (6.5 + Math.random() * 3.5),
+        vy: 2.8 + Math.random() * 2.2,
+        life: 0,
+        maxLife: 46,
+      };
+    };
+
     const render = () => {
       t += 1;
       const s = stateRef.current;
@@ -300,6 +315,41 @@ export default function Scene3DBackground({ scrollProgress }) {
           ctx.fill();
         }
       });
+
+      // 5. Subtle Shooting Star across the night sky
+      if (!shootingStar && t % 280 === 90) {
+        spawnShootingStar();
+      }
+      if (shootingStar) {
+        shootingStar.x += shootingStar.vx;
+        shootingStar.y += shootingStar.vy;
+        shootingStar.life += 1;
+        const progress = shootingStar.life / shootingStar.maxLife;
+        const starAlpha = Math.sin(progress * Math.PI) * 0.85;
+        const tailLen = 9;
+        const tx = shootingStar.x - shootingStar.vx * tailLen;
+        const ty = shootingStar.y - shootingStar.vy * tailLen;
+
+        const grad = ctx.createLinearGradient(tx, ty, shootingStar.x, shootingStar.y);
+        grad.addColorStop(0, 'rgba(246, 226, 122, 0)');
+        grad.addColorStop(1, `rgba(255, 248, 220, ${starAlpha})`);
+
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(shootingStar.x, shootingStar.y);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(shootingStar.x, shootingStar.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 252, 236, ${starAlpha})`;
+        ctx.fill();
+
+        if (shootingStar.life >= shootingStar.maxLife) {
+          shootingStar = null;
+        }
+      }
 
       animId = requestAnimationFrame(render);
     };

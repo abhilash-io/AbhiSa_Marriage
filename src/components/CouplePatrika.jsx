@@ -85,8 +85,13 @@ export default function CouplePatrika({ phase, lang = 'en' }) {
           </p>
         </div>
 
-        <div className="family-crest-mid">
-          <span>{COUPLE.monogram}</span>
+        <div className="family-crest-mid family-sticker-mid">
+          <img
+            src="./src/assets/stickers/couple-standing.png"
+            alt={`${COUPLE.groom} and ${COUPLE.bride}`}
+            className="couple-standing-sticker"
+          />
+          <span className="sticker-monogram-tag">{COUPLE.monogram}</span>
         </div>
 
         <div className="family-card">

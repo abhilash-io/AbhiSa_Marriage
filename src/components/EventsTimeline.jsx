@@ -1,6 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { WEDDING_FUNCTIONS } from '../data/weddingData';
-import { FunctionGlyph } from './WeddingIcons';
+
+const CEREMONY_STICKERS = {
+  tilak: './src/assets/stickers/celestial-kalash.png',
+  'haldi-mehndi': './src/assets/stickers/ceremony-haldi.png',
+  barat: './src/assets/stickers/ceremony-barat.png',
+  phere: './src/assets/stickers/celestial-havan.png',
+  bidai: './src/assets/stickers/celestial-moon-mandala.png',
+};
 
 function EventCard({ fn, index, lang }) {
   const cardRef = useRef(null);
@@ -99,8 +106,12 @@ function EventCard({ fn, index, lang }) {
         />
 
         <div className="event-card-top">
-          <div className="event-icon-box" style={{ color: fn.accent, borderColor: fn.glow }}>
-            <FunctionGlyph id={fn.id} className="w-8 h-8" />
+          <div className="event-sticker-box" style={{ borderColor: fn.glow }}>
+            <img
+              src={CEREMONY_STICKERS[fn.id]}
+              alt={isHi ? fn.titleHindi : fn.title}
+              className="event-ceremony-sticker"
+            />
           </div>
           <div className="event-meta">
             <span className="event-badge" style={{ color: fn.accent, borderColor: fn.glow }}>

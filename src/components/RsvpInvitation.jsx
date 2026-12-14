@@ -155,6 +155,26 @@ export default function RsvpInvitation({ phase, lang = 'en' }) {
   const isCompactScreen = typeof window !== 'undefined' && window.innerWidth < 560;
   const yesScale = Math.min(isCompactScreen ? 1.1 : 1.2, 1 + noCount * (isCompactScreen ? 0.035 : 0.06));
 
+  const getActiveSticker = () => {
+    if (accepted) {
+      return isMarried
+        ? './src/assets/stickers/ceremony-garland-thanks.png'
+        : './src/assets/stickers/couple-celebrate.png';
+    }
+    if (!started) return './src/assets/stickers/couple-wave.png';
+    if (isRunaway) {
+      if (dodgeCount === 0) return './src/assets/stickers/couple-sad-3.png';
+      return dodgeCount % 2 === 1
+        ? './src/assets/stickers/couple-shocked.png'
+        : './src/assets/stickers/couple-sad-3.png';
+    }
+    if (noCount === 1) return './src/assets/stickers/couple-sad-1.png';
+    if (noCount === 2) return './src/assets/stickers/couple-sad-2.png';
+    return './src/assets/stickers/couple-heart-hands.png';
+  };
+
+  const activeStickerSrc = getActiveSticker();
+
   return (
     <section id="rsvp" className="rsvp-section">
       <div className="section-header">
@@ -210,8 +230,12 @@ export default function RsvpInvitation({ phase, lang = 'en' }) {
 
         {!started ? (
           <div className="rsvp-card-inner">
-            <div className="rsvp-mood-orb">
-              <span>{isMarried ? '💐✨' : '💌✨'}</span>
+            <div className="rsvp-sticker-stage">
+              <img
+                src={activeStickerSrc}
+                alt={`${COUPLE.groom} and ${COUPLE.bride}`}
+                className="rsvp-sticker-img"
+              />
             </div>
 
             <h3 className="rsvp-question">
@@ -268,8 +292,12 @@ export default function RsvpInvitation({ phase, lang = 'en' }) {
           </div>
         ) : !accepted ? (
           <div className="rsvp-card-inner">
-            <div className="rsvp-mood-orb" key={shakeKey}>
-              <span>{isRunaway ? '😜🪷✨' : currentStage ? currentStage.emoji : isMarried ? '🙏💍✨' : '💍🪔✨'}</span>
+            <div className="rsvp-sticker-stage" key={shakeKey}>
+              <img
+                src={activeStickerSrc}
+                alt={`${COUPLE.groom} and ${COUPLE.bride}`}
+                className="rsvp-sticker-img"
+              />
             </div>
 
             <h3 className="rsvp-question">
@@ -376,6 +404,13 @@ export default function RsvpInvitation({ phase, lang = 'en' }) {
           </div>
         ) : (
           <div className="rsvp-success-view">
+            <div className="rsvp-sticker-stage is-celebrating">
+              <img
+                src={activeStickerSrc}
+                alt={`${COUPLE.groom} and ${COUPLE.bride} celebrating`}
+                className="rsvp-sticker-img"
+              />
+            </div>
             <div className="success-emoji-ribbon" aria-hidden="true">
               🎉 💍 🪷 🥂 🥁 💃 🕺 ❤️ ✨ 🎊
             </div>

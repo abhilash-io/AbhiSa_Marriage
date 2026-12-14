@@ -38,6 +38,26 @@ export default function BlessingsFooter({ phase, lang = 'en' }) {
           ))}
         </div>
 
+        <div className="footer-sticker-wrap">
+          <img
+            src="./src/assets/stickers/celestial-diya.png"
+            alt=""
+            aria-hidden="true"
+            className="footer-side-decor"
+          />
+          <img
+            src="./src/assets/stickers/ceremony-garland-thanks.png"
+            alt={`${COUPLE.groom} and ${COUPLE.bride}`}
+            className="footer-sticker-img"
+          />
+          <img
+            src="./src/assets/stickers/celestial-moon-mandala.png"
+            alt=""
+            aria-hidden="true"
+            className="footer-side-decor"
+          />
+        </div>
+
         <span className="section-eyebrow">
           {isMarried
             ? isHi

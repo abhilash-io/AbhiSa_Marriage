@@ -27,7 +27,6 @@
           './src/components/DharmikMusic.jsx',
           './src/components/LanguageToggle.jsx',
           './src/components/RoyalScrollIntro.jsx',
-          './src/components/ScratchCountdown.jsx',
           './src/components/HeroSection.jsx',
           './src/components/CouplePatrika.jsx',
           './src/components/EventsTimeline.jsx',
@@ -40,7 +39,7 @@
         try {
           const sources = await Promise.all(
             files.map(async (path) => {
-              const res = await fetch(path);
+              const res = await fetch(path, { cache: 'no-store' });
               if (!res.ok) throw new Error('Failed to load ' + path);
               let text = await res.text();
               text = text.replace(/^import\s+[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '');

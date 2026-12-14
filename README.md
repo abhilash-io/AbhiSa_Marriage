@@ -1,15 +1,16 @@
-# Interactive Royal Wedding Invitation Website
+# Interactive Royal Celestial Wedding Invitation
 
-An elegant, responsive React frontend wedding invitation featuring a sealed royal envelope entrance, sacred Sanskrit shlokas, scroll-reactive 3D perspective geometry, a daily Vedic Rashi starry sky, an interactive RSVP experience, and a soothing Web Audio Raga Bhupali background melody.
+An elegant, responsive React frontend wedding invitation built around a dark velvet, antique gold, and Vedic constellation theme. Features a royal pull-thread parchment scroll entrance, sacred Sanskrit shlokas, scroll-reactive 3D perspective geometry, a daily Vedic Rashi & 27-Nakshatra sky with shooting stars, bilingual English/Hindi support, an interactive RSVP experience, and a gentle Raga Bhupali background melody.
 
 ## Key Features
 
-- **Sealed Royal Envelope Intro:** Opens with a wax-sealed envelope displaying the *Vakratunda Mahakaya* invocation on the exterior and reveals the *Mangalam Bhagavan Vishnu* shloka inside upon clicking or tapping.
-- **Vedic Rashi Night Sky:** Real-time HTML5 3D canvas rendering today's active sidereal lunar *Rashi* constellation and surrounding zodiac stars with smooth cursor and scroll parallax.
-- **Scroll-Reactive Ceremony Timeline:** Interactive perspective cards for every wedding ceremony with timings, highlights, and direct Google Maps venue links.
-- **Interactive RSVP Flow:** Name-first personalized invitation response designed for both mobile touchscreens and desktop browsers, complete with celebratory emoji confetti and a personalized invitation keepsake card.
-- **Automatic Post-Wedding Mode:** Automatically transitions the live countdown and messages into a "Happily Married" gratitude & blessings experience after the final ceremony date.
-- **Ambient Dharmik Background Tune:** Pure Web Audio API *Raga Bhupali* & *Tanpura* melody that starts gracefully upon opening the envelope, with a discreet corner mute/play toggle.
+- **Royal Pull-Thread Scroll Intro:** Opens with a tied parchment scroll (`Rajpatra`) displaying the *Vakratunda Mahakaya* invocation on the exterior and reveals the *Mangalam Bhagavan Vishnu* shloka when the guest pulls the golden thread or taps to unroll.
+- **Vedic Rashi & Nakshatra Sky:** Real-time HTML5 3D canvas rendering today's active sidereal lunar *Rashi* constellation, the *Saptarishi* constellation, the 27-Nakshatra orbital ring, and subtle shooting stars with smooth scroll and pointer parallax.
+- **Bilingual Toggle (`English | हिन्दी`):** Instant corner switcher translating every section, countdown label, ceremony, venue, and interactive RSVP prompt between English and Hindi.
+- **Scroll-Reactive Ceremony Timeline:** Interactive perspective cards for every ceremony with timings, highlights, celestial/couple illustrations, and direct Google Maps links.
+- **Interactive RSVP Flow:** Name-first personalized invitation response with custom borderless couple emotion illustrations and non-overlapping runaway button mechanics for mobile and desktop.
+- **Automatic Post-Wedding Mode:** Automatically transitions the live countdown and messages into a "Happily Married" gratitude & blessings view after the final ceremony date.
+- **Ambient Dharmik Tune:** Pure Web Audio API *Raga Bhupali* & *Tanpura* melody triggered naturally upon opening the scroll.
 
 ## Project Structure
 
@@ -18,15 +19,18 @@ An elegant, responsive React frontend wedding invitation featuring a sealed roya
 ├── package.json                # Project metadata & Vite scripts
 ├── vite.config.js              # Optional Vite configuration
 └── src/
-    ├── App.jsx                 # Root state, phase tracking & scroll orchestration
+    ├── App.jsx                 # Root state, language, phase tracking & scroll orchestration
     ├── index.css               # Responsive 3D styles, animations & typography
+    ├── assets/
+    │   └── stickers/           # Borderless transparent PNG couple & celestial illustrations
     ├── data/
-    │   ├── weddingData.js      # Couple, parents, ceremonies, venues & phase logic
-    │   └── rashiSky.js         # 12 Vedic Rashis & 27 Nakshatras sky calculator
+    │   ├── weddingData.js      # Couple, parents, ceremonies, venues & bilingual strings
+    │   └── rashiSky.js         # 12 Vedic Rashis, Saptarishi & 27 Nakshatras calculator
     └── components/
         ├── Scene3DBackground.jsx
         ├── DharmikMusic.jsx
-        ├── EnvelopeIntro.jsx
+        ├── LanguageToggle.jsx
+        ├── RoyalScrollIntro.jsx
         ├── HeroSection.jsx
         ├── CouplePatrika.jsx
         ├── EventsTimeline.jsx
@@ -36,16 +40,9 @@ An elegant, responsive React frontend wedding invitation featuring a sealed roya
         └── WeddingIcons.jsx
 ```
 
-## Customization
-
-To adapt this template for another celebration, update the details in `src/data/weddingData.js`:
-- **Couple & Parents:** Edit `COUPLE` (`monogram`, `groom`, `bride`, parent names, and shlokas).
-- **Wedding Dates & Auto-Transition:** Update `WEDDING_START_MS` and `WEDDING_END_MS`.
-- **Ceremonies & Venues:** Update `WEDDING_FUNCTIONS` and `VENUES` (addresses and Google Maps URLs).
-
 ## Running Locally
 
-Because `index.html` loads React and transpiles JSX directly in the browser, you only need any static HTTP server:
+Serve the root folder with any static HTTP server:
 
 ```bash
 python -m http.server 4173
@@ -57,4 +54,4 @@ Then open `http://localhost:4173/` in your browser.
 
 No build command is required:
 - **Netlify / Cloudflare Pages / Vercel:** Connect your Git repository, leave the **Build command** empty, and set the **Publish directory** to `.` (or `/`).
-- **GitHub Pages:** Enable Pages in repository **Settings → Pages → Deploy from a branch** (`main` / `/ (root)`).
+- **GitHub Pages:** Enable Pages in repository **Settings -> Pages -> Deploy from a branch** (`main` / `/ (root)`).
