@@ -3,7 +3,7 @@ import { getEffectiveNow, getWeddingPhase } from './data/weddingData';
 import Scene3DBackground from './components/Scene3DBackground';
 import DharmikMusic from './components/DharmikMusic';
 import LanguageToggle from './components/LanguageToggle';
-import EnvelopeIntro from './components/EnvelopeIntro';
+import RoyalScrollIntro from './components/RoyalScrollIntro';
 import HeroSection from './components/HeroSection';
 import CouplePatrika from './components/CouplePatrika';
 import EventsTimeline from './components/EventsTimeline';
@@ -57,7 +57,7 @@ export default function App() {
       <LanguageToggle lang={lang} onChange={setLang} />
 
       {!envelopeOpened ? (
-        <EnvelopeIntro
+        <RoyalScrollIntro
           lang={lang}
           onFirstInteract={() => setMusicPlaying(true)}
           onOpenComplete={() => setEnvelopeOpened(true)}

@@ -248,7 +248,15 @@ export default function RsvpInvitation({ phase, lang = 'en' }) {
                   aria-label={isHi ? 'आगे बढ़ें' : 'Continue with your name'}
                   title={isHi ? 'आगे बढ़ें' : 'Continue'}
                 >
-                  <span aria-hidden="true">→</span>
+                  <svg viewBox="0 0 24 24" className="arrow-svg" fill="none" aria-hidden="true">
+                    <path
+                      d="M5 12H19M13 6L19 12L13 18"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </button>
               </div>
               {nameError && (

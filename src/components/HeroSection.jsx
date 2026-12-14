@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { COUPLE, WEDDING_END_MS, WEDDING_START_MS, getEffectiveNow } from '../data/weddingData';
 import { FloralCorner, MandalaCrest } from './WeddingIcons';
+import ScratchCountdown from './ScratchCountdown';
 
 function getTimeDiff(targetMs, nowMs) {
   const diff = Math.max(0, targetMs - nowMs);
@@ -156,27 +157,7 @@ export default function HeroSection({ scrollY, phase, lang = 'en' }) {
               </p>
             </div>
           ) : (
-            <>
-              {isOngoing && (
-                <p className="ongoing-banner">
-                  {isHi ? '🪔 शुभ विवाह के मांगलिक उत्सव चल रहे हैं! ✨' : '🪔 Sacred Wedding Celebrations Are Happening Now! ✨'}
-                </p>
-              )}
-              <div className="countdown-grid" aria-label={isHi ? 'शुभ विवाह शेष समय' : 'Countdown to Wedding Celebration'}>
-                {units.map((u, idx) => (
-                  <div
-                    key={u.label}
-                    className="countdown-3d-tile"
-                    style={{
-                      transform: `translateZ(${(4 - idx) * 8}px)`,
-                    }}
-                  >
-                    <span className="countdown-num">{u.value}</span>
-                    <span className="countdown-label">{u.label}</span>
-                  </div>
-                ))}
-              </div>
-            </>
+            <ScratchCountdown units={units} isHi={isHi} isOngoing={isOngoing} />
           )}
         </div>
       </div>

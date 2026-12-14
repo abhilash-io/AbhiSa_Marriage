@@ -5,28 +5,16 @@ export default function BlessingsFooter({ phase, lang = 'en' }) {
   const isMarried = phase === 'married';
   const isHi = lang === 'hi';
 
-  const [blessingsCount, setBlessingsCount] = useState(() => {
-    try {
-      const saved = localStorage.getItem('abhisa_blessings_count');
-      return saved ? parseInt(saved, 10) || 108 : 108;
-    } catch {
-      return 108;
-    }
-  });
   const [floatingPetals, setFloatingPetals] = useState([]);
+  const [blessedNote, setBlessedNote] = useState(false);
 
   const sendBlessing = () => {
-    const next = blessingsCount + 1;
-    setBlessingsCount(next);
-    try {
-      localStorage.setItem('abhisa_blessings_count', String(next));
-    } catch {}
-
-    const burst = Array.from({ length: 8 }, (_, idx) => ({
+    setBlessedNote(true);
+    const burst = Array.from({ length: 10 }, (_, idx) => ({
       id: `${Date.now()}-${idx}`,
       emoji: ['🪷', '🌼', '✨', '❤️'][idx % 4],
-      offsetX: (Math.random() - 0.5) * 180,
-      delay: idx * 0.05,
+      offsetX: (Math.random() - 0.5) * 200,
+      delay: idx * 0.045,
     }));
     setFloatingPetals(burst);
     setTimeout(() => setFloatingPetals([]), 1600);
@@ -95,15 +83,20 @@ export default function BlessingsFooter({ phase, lang = 'en' }) {
         </p>
 
         <button type="button" className="btn-royal-primary" onClick={sendBlessing}>
-          {isHi
-            ? `🪷 शुभाशीष पुष्प अर्पित करें (${blessingsCount})`
-            : `🪷 Shower Blessing Petals (${blessingsCount})`}
+          {isHi ? '🪷 शुभाशीष पुष्प अर्पित करें' : '🪷 Shower Blessing Petals'}
         </button>
+
+        {blessedNote && (
+          <p className="blessed-thank-note">
+            {isHi ? '✨ आपके पावन शुभाशीष के लिए सप्रेम आभार ❤️' : '✨ Thank you for your heartfelt blessings ❤️'}
+          </p>
+        )}
       </div>
 
       <div className="footer-bottom">
         <p className="footer-couple">
-          #{COUPLE.monogram} • {isHi ? `${COUPLE.groomHindi} ❤️ ${COUPLE.brideHindi}` : `${COUPLE.groom} ❤️ ${COUPLE.bride}`} •{' '}
+          #{COUPLE.monogram} •{' '}
+          {isHi ? `${COUPLE.groomHindi} ❤️ ${COUPLE.brideHindi}` : `${COUPLE.groom} ❤️ ${COUPLE.bride}`} •{' '}
           {isMarried
             ? isHi
               ? 'शुभ परिणय सम्पन्न (29 जनवरी 2027)'

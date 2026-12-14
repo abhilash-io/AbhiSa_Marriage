@@ -108,108 +108,140 @@ button {
 }
 
 /* ===================================================
-   SEALED ROYAL LIFAFA (ENVELOPE INTRO)
+   ROYAL TIED SCROLL (RAJPATRA / SHAHI PATRIKA INTRO)
    =================================================== */
-.envelope-overlay {
+.scroll-intro-overlay {
   position: relative;
   z-index: 10;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 18px;
+  padding: 28px 18px 80px;
   transition: opacity 0.55s ease, transform 0.55s ease;
 }
 
-.envelope-overlay.is-fading {
+.scroll-intro-overlay.is-fading {
   opacity: 0;
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
-.envelope-scene {
+.scroll-intro-scene {
   width: min(560px, 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  perspective: 1400px;
 }
 
-.envelope-top-note {
-  margin: 0 0 22px;
+.scroll-top-ganesh {
+  margin: 0 0 8px;
   font-family: var(--font-devanagari);
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--gold-300);
-  letter-spacing: 0.06em;
-  transition: opacity 0.4s ease, transform 0.5s ease;
+  letter-spacing: 0.05em;
+  transition: opacity 0.4s ease;
 }
 
-.envelope-top-note.note-hidden {
-  opacity: 0;
-  transform: translateY(-20px);
+.scroll-exterior-shloka {
+  margin: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-devanagari);
+  font-size: clamp(0.92rem, 2.5vw, 1.08rem);
+  line-height: 1.62;
+  color: var(--gold-100);
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  transition: opacity 0.4s ease;
 }
 
-.lifafa-wrapper {
+.scroll-top-ganesh.is-subtle,
+.scroll-exterior-shloka.is-subtle {
+  opacity: 0.72;
+}
+
+.rajpatra-scroll {
   position: relative;
-  width: min(500px, 100%);
-  height: 320px;
+  width: min(460px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   cursor: pointer;
-  transform-style: preserve-3d;
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
 }
 
-.lifafa-wrapper:not(.is-open):hover {
-  transform: translateY(-4px) rotateX(3deg);
+.scroll-roller {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 28px;
+  display: flex;
+  align-items: center;
 }
 
-.lifafa-wrapper.is-open {
-  transform: translateY(96px);
+.roller-bar {
+  flex: 1;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #6d283b 0%, #3d121f 45%, #1d060d 100%);
+  border-top: 1px solid rgba(246, 226, 122, 0.65);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
 }
 
-.lifafa-back {
-  position: absolute;
-  inset: 0;
-  border-radius: 18px;
-  background: linear-gradient(155deg, #3c0f22 0%, #1c0710 100%);
-  border: 1.5px solid rgba(212, 175, 55, 0.5);
-  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.72), inset 0 0 40px rgba(212, 175, 55, 0.12);
+.roller-cap {
+  width: 24px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fff0b3 0%, #d4af37 50%, #7c5b10 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
 }
 
-.lifafa-inner-letter {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: 18px;
-  min-height: 270px;
-  border-radius: 16px;
-  background: linear-gradient(165deg, #320e1e 0%, #17060e 100%);
-  border: 1.5px solid rgba(246, 226, 122, 0.65);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
-  padding: 24px 20px;
+.scroll-parchment-body {
+  position: relative;
+  width: calc(100% - 34px);
+  height: 86px;
+  margin: -6px 0;
+  z-index: 2;
+  overflow: hidden;
+  border-left: 1.5px solid rgba(212, 175, 55, 0.45);
+  border-right: 1.5px solid rgba(212, 175, 55, 0.45);
+  background: linear-gradient(170deg, rgba(54, 15, 31, 0.96) 0%, rgba(22, 7, 14, 0.98) 100%);
+  box-shadow:
+    inset 0 18px 28px rgba(0, 0, 0, 0.55),
+    inset 0 -18px 28px rgba(0, 0, 0, 0.55),
+    0 24px 60px rgba(0, 0, 0, 0.65);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 2;
-  opacity: 0;
-  transform: translateY(12px) scale(0.95);
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.45s ease 0.2s;
-  overflow: hidden;
+  transition: height 0.95s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.lifafa-wrapper.is-open .lifafa-inner-letter {
-  opacity: 1;
-  transform: translateY(-195px) scale(1);
-  z-index: 6;
+.rajpatra-scroll.is-unrolled .scroll-parchment-body {
+  height: 285px;
 }
 
-.inner-letter-content {
+.scroll-parchment-content {
   position: relative;
   z-index: 2;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.45s ease 0.45s, transform 0.6s ease 0.4s;
+}
+
+.rajpatra-scroll.is-unrolled .scroll-parchment-content {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .inner-letter-tag {
@@ -246,105 +278,55 @@ button {
 
 .inner-enter-btn {
   margin-top: 6px;
-  padding: 8px 18px;
+  padding: 9px 20px;
   border-radius: 999px;
   border: none;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: #19070d;
   background: linear-gradient(135deg, #fff0b3, var(--gold-500));
   cursor: pointer;
 }
 
-.lifafa-pocket {
+/* Sacred Mauli Ribbon & Pull-Thread Assembly */
+.scroll-ribbon-band {
   position: absolute;
-  inset: 0;
-  border-radius: 18px;
-  z-index: 3;
-  background: linear-gradient(170deg, rgba(64, 17, 36, 0.96) 0%, rgba(28, 8, 16, 0.98) 100%);
-  border: 1.5px solid rgba(212, 175, 55, 0.48);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 24px 22px 26px;
-  overflow: hidden;
-}
-
-.lifafa-pocket::before {
-  content: '';
-  position: absolute;
-  inset: 8px;
-  border-radius: 12px;
-  border: 1px dashed rgba(212, 175, 55, 0.3);
-  pointer-events: none;
-}
-
-.lifafa-front-shloka {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  transition: opacity 0.45s ease;
-}
-
-.lifafa-front-shloka.is-dimmed {
-  opacity: 0.5;
-}
-
-.lifafa-shloka-line {
-  margin: 2px 0;
-  font-family: var(--font-devanagari);
-  font-size: clamp(0.95rem, 2.6vw, 1.15rem);
-  line-height: 1.65;
-  color: var(--gold-100);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-}
-
-.lifafa-flap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 168px;
-  z-index: 4;
-  transform-origin: top center;
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.lifafa-flap-trim {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(180deg, #52152e 0%, #2d0b19 100%);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  border-top: 2px solid rgba(246, 226, 122, 0.6);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
-}
-
-.lifafa-wrapper.is-open .lifafa-flap {
-  transform: rotateX(-165deg);
-  z-index: 1;
-}
-
-.lifafa-seal {
-  position: absolute;
+  top: 50%;
   left: 50%;
-  top: 152px;
   transform: translate(-50%, -50%);
-  z-index: 5;
-  width: 92px;
-  height: 92px;
+  width: calc(100% - 28px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.45s ease, transform 0.55s ease;
+}
+
+.scroll-ribbon-band.is-untied {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.18);
+  pointer-events: none;
+}
+
+.ribbon-strip {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b1e24, #d9381e 35%, #f6e27a 50%, #d9381e 65%, #8b1e24);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+
+.scroll-wax-seal {
+  position: relative;
+  margin-top: -50px;
+  width: 84px;
+  height: 84px;
   border-radius: 999px;
   background: radial-gradient(circle at 30% 30%, #fff0b3 0%, #d4af37 55%, #8f6b14 100%);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(212, 175, 55, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(212, 175, 55, 0.5);
   display: grid;
   place-items: center;
-  transition: transform 0.45s ease, opacity 0.35s ease;
   animation: sealPulse 2.4s infinite ease-in-out;
-}
-
-.lifafa-seal.seal-broken {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(1.25);
 }
 
 @keyframes sealPulse {
@@ -366,22 +348,58 @@ button {
 .seal-monogram {
   position: relative;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 900;
   color: #240814;
 }
 
-.envelope-tap-hint {
-  margin: 26px 0 0;
-  font-size: 0.92rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--gold-300);
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+.pull-thread-assembly {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  touch-action: none;
+  cursor: grab;
+  transition: transform 0.12s ease-out;
 }
 
-.envelope-tap-hint.hint-shifted {
-  transform: translateY(104px);
+.pull-thread-assembly:active {
+  cursor: grabbing;
+}
+
+.thread-cord {
+  width: 3px;
+  background: linear-gradient(180deg, #f6e27a, #d9381e);
+  border-radius: 999px;
+  box-shadow: 0 0 8px rgba(246, 226, 122, 0.45);
+}
+
+.thread-tassel {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff0b3 0%, #d4af37 100%);
+  color: #1d0710;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  animation: tasselBob 1.7s infinite ease-in-out;
+}
+
+@keyframes tasselBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.scroll-tap-hint {
+  margin: 56px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold-300);
 }
 
 /* ===================================================
@@ -1401,8 +1419,10 @@ button {
 .name-input-pill {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  padding: 6px 6px 6px 18px;
+  min-height: 56px;
+  padding: 5px 5px 5px 18px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.36);
   border: 1.5px solid rgba(212, 175, 55, 0.42);
@@ -1423,10 +1443,14 @@ button {
 .name-start-input {
   flex: 1;
   min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0;
   border: none;
   background: transparent;
   color: var(--text-ivory);
   font-size: 1rem;
+  line-height: 1.2;
   outline: none;
 }
 
@@ -1435,20 +1459,27 @@ button {
 }
 
 .name-arrow-btn {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
   flex-shrink: 0;
   border-radius: 999px;
   border: none;
   background: linear-gradient(135deg, #fff0b3 0%, #f6e27a 42%, #d4af37 100%);
   color: #19070d;
-  font-size: 1.35rem;
-  font-weight: 900;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(212, 175, 55, 0.38);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.arrow-svg {
+  width: 20px;
+  height: 20px;
+  display: block;
 }
 
 .name-arrow-btn:hover {
@@ -1700,6 +1731,57 @@ button {
   color: var(--text-muted);
 }
 
+.blessed-thank-note {
+  margin: 14px 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--gold-300);
+}
+
+/* Scratch Countdown Foil */
+.scratch-countdown-wrap {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.scratch-stage {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.scratch-foil-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.scratch-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.scratch-tap-fallback {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(27, 9, 15, 0.35);
+  background: rgba(27, 9, 15, 0.78);
+  color: var(--gold-100);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .footer-bottom {
   color: var(--text-muted);
   font-size: 0.86rem;
@@ -1748,37 +1830,12 @@ button {
 }
 
 @media (max-width: 680px) {
-  .lifafa-wrapper {
-    height: 290px;
+  .rajpatra-scroll.is-unrolled .scroll-parchment-body {
+    height: 300px;
   }
 
-  .lifafa-wrapper.is-open {
-    transform: translateY(84px);
-  }
-
-  .lifafa-flap {
-    height: 146px;
-  }
-
-  .lifafa-seal {
-    top: 136px;
-    width: 82px;
-    height: 82px;
-  }
-
-  .lifafa-inner-letter {
-    left: 12px;
-    right: 12px;
-    min-height: 255px;
-    padding: 18px 14px;
-  }
-
-  .lifafa-wrapper.is-open .lifafa-inner-letter {
-    transform: translateY(-165px) scale(1);
-  }
-
-  .envelope-tap-hint.hint-shifted {
-    transform: translateY(90px);
+  .scroll-parchment-content {
+    padding: 16px 14px;
   }
 
   .hero-section {
