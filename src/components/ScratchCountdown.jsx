@@ -45,18 +45,18 @@ export default function ScratchCountdown({ units, isHi, isOngoing }) {
       ctx.fillStyle = '#2b1019';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = `700 ${w < 340 ? 13 : 15}px "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif`;
+      ctx.font = `700 ${w < 340 ? 14 : 16}px "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif`;
       ctx.fillText(
-        isHi ? '✨ शुभ मुहूर्त व समय देखने के लिए यहाँ स्क्रैच करें ✨' : '✨ Scratch here to reveal Wedding Countdown ✨',
+        isHi ? '✨ टाइमर देखने के लिए यहाँ स्क्रैच करें ✨' : '✨ Scratch to see Timer ✨',
         w / 2,
-        h / 2 - 12
+        h / 2 - 11
       );
-      ctx.font = `600 ${w < 340 ? 11 : 12}px "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif`;
-      ctx.fillStyle = 'rgba(43, 16, 25, 0.78)';
+      ctx.font = `600 ${w < 340 ? 11 : 12.5}px "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif`;
+      ctx.fillStyle = 'rgba(43, 16, 25, 0.8)';
       ctx.fillText(
-        isHi ? '26 से 29 जनवरी 2027 (या टैप करें)' : '26 to 29 January 2027 (or tap to reveal)',
+        isHi ? 'लाइव काउंटडाउन देखने हेतु हल्के से रगड़ें' : 'Rub gently to reveal live timer',
         w / 2,
-        h / 2 + 14
+        h / 2 + 13
       );
     };
 

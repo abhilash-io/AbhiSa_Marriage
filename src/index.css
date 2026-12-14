@@ -145,7 +145,7 @@ button {
 }
 
 .scroll-exterior-shloka {
-  margin: 0 0 22px;
+  margin: 0 0 32px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -195,11 +195,58 @@ button {
 }
 
 .roller-cap {
+  position: relative;
   width: 24px;
   height: 26px;
   border-radius: 8px;
   background: linear-gradient(180deg, #fff0b3 0%, #d4af37 50%, #7c5b10 100%);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+.cap-latkan {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.cap-latkan i {
+  display: block;
+  width: 2px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f6e27a, #d9381e);
+}
+
+.cap-latkan i:nth-child(2) {
+  height: 24px;
+}
+
+.roller-jhalar-fringe {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  top: 21px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.jhalar-drop {
+  width: 10px;
+  height: 12px;
+  border-radius: 0 0 999px 999px;
+  background: radial-gradient(circle at 50% 65%, #fff0b3 0%, #d4af37 65%, #9c6e12 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  opacity: 0.9;
+}
+
+.jhalar-drop:nth-child(even) {
+  height: 16px;
+  background: radial-gradient(circle at 50% 70%, #ffd59e 0%, #d9381e 70%, #7a1418 100%);
 }
 
 .scroll-parchment-body {
@@ -291,9 +338,9 @@ button {
 /* Sacred Mauli Ribbon & Pull-Thread Assembly */
 .scroll-ribbon-band {
   position: absolute;
-  top: 50%;
+  top: 58px;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   width: calc(100% - 28px);
   z-index: 6;
   display: flex;
@@ -304,7 +351,7 @@ button {
 
 .scroll-ribbon-band.is-untied {
   opacity: 0;
-  transform: translate(-50%, -50%) scale(1.18);
+  transform: translateX(-50%) scale(1.15);
   pointer-events: none;
 }
 
@@ -318,9 +365,9 @@ button {
 
 .scroll-wax-seal {
   position: relative;
-  margin-top: -50px;
-  width: 84px;
-  height: 84px;
+  margin-top: -48px;
+  width: 82px;
+  height: 82px;
   border-radius: 999px;
   background: radial-gradient(circle at 30% 30%, #fff0b3 0%, #d4af37 55%, #8f6b14 100%);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(212, 175, 55, 0.5);
@@ -353,6 +400,40 @@ button {
   color: #240814;
 }
 
+.thread-knot-bow {
+  position: relative;
+  margin-top: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.knot-loop {
+  width: 18px;
+  height: 10px;
+  border-radius: 999px;
+  border: 2px solid #f6e27a;
+  background: linear-gradient(135deg, #d9381e, #8b1e24);
+}
+
+.knot-loop.loop-left {
+  transform: rotate(-20deg) translateX(3px);
+}
+
+.knot-loop.loop-right {
+  transform: rotate(20deg) translateX(-3px);
+}
+
+.knot-center {
+  position: relative;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #fff0b3, #d4af37);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
 .pull-thread-assembly {
   display: flex;
   flex-direction: column;
@@ -366,36 +447,95 @@ button {
   cursor: grabbing;
 }
 
-.thread-cord {
-  width: 3px;
-  background: linear-gradient(180deg, #f6e27a, #d9381e);
+.thread-braided-cord {
+  width: 5px;
   border-radius: 999px;
-  box-shadow: 0 0 8px rgba(246, 226, 122, 0.45);
+  background: repeating-linear-gradient(
+    -45deg,
+    #f6e27a 0px,
+    #f6e27a 4px,
+    #d9381e 4px,
+    #d9381e 8px
+  );
+  box-shadow: 0 0 10px rgba(246, 226, 122, 0.5);
 }
 
-.thread-tassel {
-  padding: 6px 14px;
+.latkan-jhalar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: tasselBob 1.9s infinite ease-in-out;
+}
+
+.latkan-crown {
+  width: 16px;
+  height: 14px;
+  border-radius: 8px 8px 4px 4px;
+  background: radial-gradient(circle at 35% 30%, #fff0b3, #d4af37 65%, #7c5b10 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+.latkan-strands {
+  position: relative;
+  width: 46px;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+}
+
+.latkan-strands .strand {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 32px;
+  border-radius: 999px;
+  transform-origin: top center;
+  background: linear-gradient(180deg, #f6e27a 0%, #d9381e 65%, #ffd59e 100%);
+}
+
+.latkan-strands .strand::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: -1.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #fff0b3;
+  box-shadow: 0 0 6px rgba(246, 226, 122, 0.7);
+}
+
+.latkan-strands .s1 { transform: rotate(-28deg); height: 28px; }
+.latkan-strands .s2 { transform: rotate(-18deg); height: 31px; }
+.latkan-strands .s3 { transform: rotate(-9deg); height: 34px; }
+.latkan-strands .s4 { transform: rotate(0deg); height: 36px; }
+.latkan-strands .s5 { transform: rotate(9deg); height: 34px; }
+.latkan-strands .s6 { transform: rotate(18deg); height: 31px; }
+.latkan-strands .s7 { transform: rotate(28deg); height: 28px; }
+
+.thread-pull-pill {
+  margin-top: 8px;
+  padding: 5px 14px;
   border-radius: 999px;
   background: linear-gradient(135deg, #fff0b3 0%, #d4af37 100%);
   color: #1d0710;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-  animation: tasselBob 1.7s infinite ease-in-out;
 }
 
 @keyframes tasselBob {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(0deg);
   }
   50% {
-    transform: translateY(4px);
+    transform: translateY(4px) rotate(1.5deg);
   }
 }
 
 .scroll-tap-hint {
-  margin: 56px 0 0;
+  margin: 190px 0 0;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.04em;

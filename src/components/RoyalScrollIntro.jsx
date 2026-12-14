@@ -8,7 +8,7 @@ export default function RoyalScrollIntro({ lang = 'en', onFirstInteract, onOpenC
   const dragRef = useRef({ active: false, startY: 0, moved: false });
   const isHi = lang === 'hi';
 
-  const MAX_PULL = 72;
+  const MAX_PULL = 80;
 
   const triggerUnroll = () => {
     if (stage !== 'rolled') return;
@@ -44,7 +44,7 @@ export default function RoyalScrollIntro({ lang = 'en', onFirstInteract, onOpenC
     if (dy > 6) dragRef.current.moved = true;
     const clamped = Math.min(MAX_PULL, dy);
     setPullPx(clamped);
-    if (clamped >= MAX_PULL * 0.72) {
+    if (clamped >= MAX_PULL * 0.68) {
       dragRef.current.active = false;
       triggerUnroll();
     }
@@ -53,7 +53,7 @@ export default function RoyalScrollIntro({ lang = 'en', onFirstInteract, onOpenC
   const handleThreadPointerUp = () => {
     if (!dragRef.current.active || stage !== 'rolled') return;
     dragRef.current.active = false;
-    if (!dragRef.current.moved || pullPx >= 24) {
+    if (!dragRef.current.moved || pullPx >= 22) {
       triggerUnroll();
     } else {
       setPullPx(0);
@@ -77,7 +77,11 @@ export default function RoyalScrollIntro({ lang = 'en', onFirstInteract, onOpenC
           onClick={triggerUnroll}
           role="button"
           tabIndex={0}
-          aria-label={isHi ? 'शाही आमंत्रण पत्र खोलने के लिए डोरी खींचें या स्पर्श करें' : 'Pull thread or tap to unroll royal wedding scroll'}
+          aria-label={
+            isHi
+              ? 'शाही आमंत्रण पत्र खोलने के लिए डोरी खींचें या स्पर्श करें'
+              : 'Pull thread or tap to unroll royal wedding scroll'
+          }
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
@@ -85,11 +89,23 @@ export default function RoyalScrollIntro({ lang = 'en', onFirstInteract, onOpenC
             }
           }}
         >
-          {/* Top Brass & Rosewood Scroll Roller */}
+          {/* Top Brass & Rosewood Scroll Roller with side Latkan Jhalar */}
           <div className="scroll-roller scroll-roller-top">
-            <span className="roller-cap cap-left" />
+            <span className="roller-cap cap-left">
+              <span className="cap-latkan" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </span>
             <span className="roller-bar" />
-            <span className="roller-cap cap-right" />
+            <span className="roller-cap cap-right">
+              <span className="cap-latkan" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </span>
           </div>
 
           {/* Unrolling Parchment Body */}
@@ -120,12 +136,30 @@ export default function RoyalScrollIntro({ lang = 'en', onFirstInteract, onOpenC
             </div>
           </div>
 
-          {/* Sacred Mauli Ribbon & Pull-Thread Seal (visible while rolled) */}
+          {/* Bottom Roller with Golden Scalloped Jhalar Trim */}
+          <div className="scroll-roller scroll-roller-bottom">
+            <span className="roller-cap cap-left" />
+            <span className="roller-bar" />
+            <span className="roller-cap cap-right" />
+            <div className="roller-jhalar-fringe" aria-hidden="true">
+              {Array.from({ length: 15 }).map((_, idx) => (
+                <span key={idx} className="jhalar-drop" />
+              ))}
+            </div>
+          </div>
+
+          {/* Sacred Mauli Ribbon, Knot & Pull-Thread with Multi-Strand Jhalar Latkan */}
           <div className={`scroll-ribbon-band ${isOpen ? 'is-untied' : ''}`}>
             <div className="ribbon-strip" />
             <div className="scroll-wax-seal">
               <MandalaCrest className="seal-mandala" />
               <span className="seal-monogram">{COUPLE.monogram}</span>
+            </div>
+
+            <div className="thread-knot-bow" aria-hidden="true">
+              <span className="knot-loop loop-left" />
+              <span className="knot-center" />
+              <span className="knot-loop loop-right" />
             </div>
 
             <div
@@ -134,28 +168,31 @@ export default function RoyalScrollIntro({ lang = 'en', onFirstInteract, onOpenC
               onPointerMove={handleThreadPointerMove}
               onPointerUp={handleThreadPointerUp}
               onPointerCancel={handleThreadPointerUp}
-              style={{ transform: `translateY(${pullPx}px)` }}
+              style={{ transform: `translateY(${pullPx * 0.45}px)` }}
             >
-              <div className="thread-cord" style={{ height: `${28 + pullPx * 0.5}px` }} />
-              <div className="thread-tassel">
-                <span>{isHi ? 'खींचें ↓' : 'Pull ↓'}</span>
+              <div className="thread-braided-cord" style={{ height: `${54 + pullPx * 0.65}px` }} />
+              <div className="latkan-jhalar">
+                <span className="latkan-crown" />
+                <div className="latkan-strands" aria-hidden="true">
+                  <span className="strand s1" />
+                  <span className="strand s2" />
+                  <span className="strand s3" />
+                  <span className="strand s4" />
+                  <span className="strand s5" />
+                  <span className="strand s6" />
+                  <span className="strand s7" />
+                </div>
               </div>
+              <span className="thread-pull-pill">{isHi ? 'डोरी खींचें ↓' : 'Pull Thread ↓'}</span>
             </div>
-          </div>
-
-          {/* Bottom Brass & Rosewood Scroll Roller */}
-          <div className="scroll-roller scroll-roller-bottom">
-            <span className="roller-cap cap-left" />
-            <span className="roller-bar" />
-            <span className="roller-cap cap-right" />
           </div>
         </div>
 
         <p className="scroll-tap-hint">
           {stage === 'rolled'
             ? isHi
-              ? '✨ डोरी को नीचे खींचें या शाही पत्र खोलने के लिए स्पर्श करें ✨'
-              : '✨ Pull the golden thread or tap the royal scroll to unroll ✨'
+              ? '✨ सुनहरी डोरी व झालर को नीचे खींचें या पत्र खोलने के लिए स्पर्श करें ✨'
+              : '✨ Pull the hanging thread & tassel down or tap to unroll ✨'
             : isHi
               ? 'शुभ पत्र खुल रहा है…'
               : 'Unrolling Shubh Nimantran…'}
