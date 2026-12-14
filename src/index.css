@@ -560,6 +560,16 @@ button {
   filter: drop-shadow(0 8px 22px rgba(212, 175, 55, 0.24));
 }
 
+.wedding-app[data-lang='hi'] .couple-name,
+.wedding-app[data-lang='hi'] .section-title,
+.wedding-app[data-lang='hi'] .event-title,
+.wedding-app[data-lang='hi'] .rsvp-question {
+  font-family: 'Noto Sans Devanagari', var(--font-devanagari);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: 0.02em;
+}
+
 .couple-parents-line {
   font-family: var(--font-serif);
   font-size: clamp(0.95rem, 2vw, 1.12rem);
@@ -584,6 +594,14 @@ button {
 .weds-script {
   font-family: var(--font-script);
   font-size: clamp(2rem, 4vw, 2.6rem);
+  color: #ff8c6b;
+  text-shadow: 0 4px 16px rgba(217, 56, 30, 0.45);
+}
+
+.weds-hindi-label {
+  font-family: var(--font-devanagari);
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  font-weight: 700;
   color: #ff8c6b;
   text-shadow: 0 4px 16px rgba(217, 56, 30, 0.45);
 }
@@ -1149,36 +1167,43 @@ button {
   letter-spacing: 0.04em;
 }
 
-.music-corner-btn {
+.lang-corner-pill {
   position: fixed;
   left: 16px;
   bottom: 16px;
   z-index: 60;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 14px;
+  padding: 4px;
+  gap: 4px;
   border-radius: 999px;
   border: 1px solid rgba(212, 175, 55, 0.42);
-  background: rgba(20, 7, 13, 0.82);
+  background: rgba(20, 7, 13, 0.86);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: var(--gold-100);
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.music-corner-btn:hover {
-  transform: translateY(-2px);
-  border-color: var(--gold-300);
+.lang-pill-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.music-corner-btn.is-playing {
-  border-color: var(--gold-300);
-  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.28);
+.lang-pill-btn:hover {
+  color: var(--gold-100);
+}
+
+.lang-pill-btn.is-active {
+  color: #19070d;
+  background: linear-gradient(135deg, #fff0b3 0%, #f6e27a 45%, #d4af37 100%);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.32);
 }
 
 .event-highlights {
@@ -1756,12 +1781,52 @@ button {
     transform: translateY(90px);
   }
 
+  .hero-section {
+    min-height: auto;
+    padding: 20px 14px 86px;
+  }
+
   .hero-arch-card {
-    padding: 40px 18px 36px;
+    padding: 24px 14px 22px;
+  }
+
+  .couple-name {
+    font-size: clamp(1.7rem, 6.1vw, 2.15rem);
+  }
+
+  .hero-shloka {
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+  }
+
+  .hero-tagline {
+    font-size: 1.04rem;
+    margin-bottom: 14px;
+  }
+
+  .hero-date-pill {
+    margin-bottom: 16px;
+    padding: 8px 12px;
+    font-size: 0.76rem;
   }
 
   .countdown-grid {
-    grid-template-columns: repeat(2, minmax(90px, 130px));
+    grid-template-columns: repeat(4, minmax(60px, 1fr));
+    gap: 8px;
+  }
+
+  .countdown-3d-tile {
+    padding: 9px 4px;
+    border-radius: 14px;
+  }
+
+  .countdown-num {
+    font-size: 1.25rem;
+  }
+
+  .countdown-label {
+    font-size: 0.65rem;
   }
 
   .patrika-tilt-wrapper {
@@ -1776,11 +1841,14 @@ button {
     min-height: 320px;
   }
 
-  .music-corner-btn {
+  .lang-corner-pill {
     left: 12px;
     bottom: 12px;
-    padding: 7px 12px;
-    font-size: 0.76rem;
+  }
+
+  .lang-pill-btn {
+    padding: 6px 10px;
+    font-size: 0.74rem;
   }
 
   .vip-pass-top {

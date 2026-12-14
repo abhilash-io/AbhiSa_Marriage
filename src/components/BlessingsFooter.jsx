@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { COUPLE } from '../data/weddingData';
 
-export default function BlessingsFooter({ phase }) {
+export default function BlessingsFooter({ phase, lang = 'en' }) {
   const isMarried = phase === 'married';
+  const isHi = lang === 'hi';
 
   const [blessingsCount, setBlessingsCount] = useState(() => {
     try {
@@ -50,18 +51,40 @@ export default function BlessingsFooter({ phase }) {
         </div>
 
         <span className="section-eyebrow">
-          {isMarried ? 'With Heartfelt Gratitude' : 'Shower Your Blessings'}
+          {isMarried
+            ? isHi
+              ? 'हार्दिक आभार'
+              : 'With Heartfelt Gratitude'
+            : isHi
+              ? 'शुभाशीर्वाद अर्पित करें'
+              : 'Shower Your Blessings'}
         </span>
         <h3 className="blessing-title">
           {isMarried
-            ? `Thank You for Blessing Newlyweds #${COUPLE.monogram}`
-            : `Send Sacred Petals to #${COUPLE.monogram}`}
+            ? isHi
+              ? `नवदंपति #${COUPLE.monogram} को आशीर्वाद देने के लिए धन्यवाद`
+              : `Thank You for Blessing Newlyweds #${COUPLE.monogram}`
+            : isHi
+              ? `#${COUPLE.monogram} को पावन पुष्प-आशीष अर्पित करें`
+              : `Send Sacred Petals to #${COUPLE.monogram}`}
         </h3>
         <p className="blessing-sub">
           {isMarried ? (
+            isHi ? (
+              <>
+                <strong>{COUPLE.groomHindi}</strong> एवं <strong>{COUPLE.brideHindi}</strong> के मंगलमय दाम्पत्य जीवन
+                हेतु अपना आशीर्वाद देने के लिए सभी का हृदय से आभार।
+              </>
+            ) : (
+              <>
+                We are deeply grateful to everyone who blessed <strong>{COUPLE.groom}</strong> &amp;{' '}
+                <strong>{COUPLE.bride}</strong> as they began their forever together.
+              </>
+            )
+          ) : isHi ? (
             <>
-              We are deeply grateful to everyone who blessed <strong>{COUPLE.groom}</strong> &amp;{' '}
-              <strong>{COUPLE.bride}</strong> as they began their forever together.
+              <strong>{COUPLE.groomHindi}</strong> एवं <strong>{COUPLE.brideHindi}</strong> के सुखद भविष्य के लिए
+              स्नेहिल पुष्प अर्पित करें।
             </>
           ) : (
             <>
@@ -72,18 +95,27 @@ export default function BlessingsFooter({ phase }) {
         </p>
 
         <button type="button" className="btn-royal-primary" onClick={sendBlessing}>
-          🪷 Shower Blessing Petals ({blessingsCount})
+          {isHi
+            ? `🪷 शुभाशीष पुष्प अर्पित करें (${blessingsCount})`
+            : `🪷 Shower Blessing Petals (${blessingsCount})`}
         </button>
       </div>
 
       <div className="footer-bottom">
         <p className="footer-couple">
-          #{COUPLE.monogram} • {COUPLE.groom} ❤️ {COUPLE.bride} •{' '}
-          {isMarried ? 'Happily Married Since 29 Jan 2027' : COUPLE.dateSpan}
+          #{COUPLE.monogram} • {isHi ? `${COUPLE.groomHindi} ❤️ ${COUPLE.brideHindi}` : `${COUPLE.groom} ❤️ ${COUPLE.bride}`} •{' '}
+          {isMarried
+            ? isHi
+              ? 'शुभ परिणय सम्पन्न (29 जनवरी 2027)'
+              : 'Happily Married Since 29 Jan 2027'
+            : isHi
+              ? COUPLE.dateSpanHindi
+              : COUPLE.dateSpan}
         </p>
         <p className="footer-dates">
-          Tilakotsav: House No. 114, Ward No. 10, Gayatri Nagar, Rewa (M.P.) • Vivah Sthal: Shradha Marriage Garden,
-          Bypass Road, Itaura, Rewa (M.P.)
+          {isHi
+            ? 'तिलकोत्सव: मकान क्र. 114, वार्ड क्र. 10, गायत्री नगर, रीवा (म.प्र.) • विवाह स्थल: श्रद्धा मैरिज गार्डन, बाईपास रोड, इटौरा, रीवा (म.प्र.)'
+            : 'Tilakotsav: House No. 114, Ward No. 10, Gayatri Nagar, Rewa (M.P.) • Vivah Sthal: Shradha Marriage Garden, Bypass Road, Itaura, Rewa (M.P.)'}
         </p>
       </div>
     </footer>

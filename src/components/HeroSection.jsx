@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { COUPLE, WEDDING_END_MS, WEDDING_START_MS, getEffectiveNow, getWeddingPhase } from '../data/weddingData';
+import { COUPLE, WEDDING_END_MS, WEDDING_START_MS, getEffectiveNow } from '../data/weddingData';
 import { FloralCorner, MandalaCrest } from './WeddingIcons';
 
 function getTimeDiff(targetMs, nowMs) {
@@ -12,8 +12,9 @@ function getTimeDiff(targetMs, nowMs) {
   };
 }
 
-export default function HeroSection({ scrollY, phase }) {
+export default function HeroSection({ scrollY, phase, lang = 'en' }) {
   const [nowMs, setNowMs] = useState(getEffectiveNow);
+  const isHi = lang === 'hi';
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -35,12 +36,19 @@ export default function HeroSection({ scrollY, phase }) {
   const opacity = Math.max(0.18, 1 - heroProgress * 0.85);
   const splitOffset = heroProgress * 64;
 
-  const units = [
-    { label: 'Days', value: String(countdown.days).padStart(2, '0') },
-    { label: 'Hours', value: String(countdown.hours).padStart(2, '0') },
-    { label: 'Minutes', value: String(countdown.minutes).padStart(2, '0') },
-    { label: 'Seconds', value: String(countdown.seconds).padStart(2, '0') },
-  ];
+  const units = isHi
+    ? [
+        { label: 'दिन', value: String(countdown.days).padStart(2, '0') },
+        { label: 'घंटे', value: String(countdown.hours).padStart(2, '0') },
+        { label: 'मिनट', value: String(countdown.minutes).padStart(2, '0') },
+        { label: 'सेकंड', value: String(countdown.seconds).padStart(2, '0') },
+      ]
+    : [
+        { label: 'Days', value: String(countdown.days).padStart(2, '0') },
+        { label: 'Hours', value: String(countdown.hours).padStart(2, '0') },
+        { label: 'Minutes', value: String(countdown.minutes).padStart(2, '0') },
+        { label: 'Seconds', value: String(countdown.seconds).padStart(2, '0') },
+      ];
 
   return (
     <section id="hero" className="hero-section">
@@ -78,46 +86,83 @@ export default function HeroSection({ scrollY, phase }) {
           </blockquote>
 
           <span className="hero-kicker">
-            #{COUPLE.monogram} • {isMarried ? 'Happily Married • Thank You for Your Blessings' : COUPLE.titleHindi}
+            #{COUPLE.monogram} •{' '}
+            {isMarried
+              ? isHi
+                ? 'सुखद वैवाहिक जीवन • शुभाशीष हेतु धन्यवाद'
+                : 'Happily Married • Thank You for Your Blessings'
+              : isHi
+                ? COUPLE.titleHindiOnly
+                : COUPLE.titleHindi}
           </span>
 
           <h1 className="hero-couple-title">
-            <span className="couple-name">{COUPLE.groom}</span>
-            <span className="couple-parents-line">{COUPLE.groomParents}</span>
+            <span className="couple-name">{isHi ? COUPLE.groomHindi : COUPLE.groom}</span>
+            <span className="couple-parents-line">{isHi ? COUPLE.groomParentsHindi : COUPLE.groomParents}</span>
             <span className="couple-weds-badge">
               <span className="weds-line" />
-              <span className="weds-script">{isMarried ? 'married' : 'weds'}</span>
+              <span className={isHi ? 'weds-hindi-label' : 'weds-script'}>
+                {isMarried ? (isHi ? 'परिणय सम्पन्न' : 'married') : isHi ? 'संग' : 'weds'}
+              </span>
               <span className="weds-line" />
             </span>
-            <span className="couple-name">{COUPLE.bride}</span>
-            <span className="couple-parents-line">{COUPLE.brideParents}</span>
+            <span className="couple-name">{isHi ? COUPLE.brideHindi : COUPLE.bride}</span>
+            <span className="couple-parents-line">{isHi ? COUPLE.brideParentsHindi : COUPLE.brideParents}</span>
           </h1>
 
-          <p className="hero-tagline">{isMarried ? COUPLE.postWeddingTagline : COUPLE.tagline}</p>
+          <p className="hero-tagline">
+            {isMarried
+              ? isHi
+                ? COUPLE.postWeddingTaglineHindi
+                : COUPLE.postWeddingTagline
+              : isHi
+                ? COUPLE.taglineHindi
+                : COUPLE.tagline}
+          </p>
 
           <div className="hero-date-pill">
-            <span>🪔 Tilakotsav • 26 Jan (7:00 PM)</span>
-            <span className="dot-sep">•</span>
-            <span>🌿 Haldi &amp; Mehndi • 27 Jan</span>
-            <span className="dot-sep">•</span>
-            <span>🐎 Barat Prasthan • 28 Jan (6:00 PM)</span>
-            <span className="dot-sep">•</span>
-            <span>🔥 Brahm Muhurat Phere &amp; Bidai • 29 Jan 2027</span>
+            {isHi ? (
+              <>
+                <span>🪔 तिलकोत्सव • 26 जन. (सायं 7:00 बजे)</span>
+                <span className="dot-sep">•</span>
+                <span>🌿 हल्दी एवं मेहंदी • 27 जन.</span>
+                <span className="dot-sep">•</span>
+                <span>🐎 बारात प्रस्थान • 28 जन. (सायं 6:00 बजे)</span>
+                <span className="dot-sep">•</span>
+                <span>🔥 ब्रह्म मुहूर्त फेरे व विदाई • 29 जनवरी 2027</span>
+              </>
+            ) : (
+              <>
+                <span>🪔 Tilakotsav • 26 Jan (7:00 PM)</span>
+                <span className="dot-sep">•</span>
+                <span>🌿 Haldi &amp; Mehndi • 27 Jan</span>
+                <span className="dot-sep">•</span>
+                <span>🐎 Barat Prasthan • 28 Jan (6:00 PM)</span>
+                <span className="dot-sep">•</span>
+                <span>🔥 Brahm Muhurat Phere &amp; Bidai • 29 Jan 2027</span>
+              </>
+            )}
           </div>
 
           {isMarried ? (
             <div className="married-status-banner" role="status">
-              <div className="married-status-badge">💍 Happily Married • 29 January 2027 ✨</div>
+              <div className="married-status-badge">
+                {isHi ? '💍 शुभ परिणय सम्पन्न • 29 जनवरी 2027 ✨' : '💍 Happily Married • 29 January 2027 ✨'}
+              </div>
               <p className="married-status-sub">
-                Day {marriedDays} of blissful togetherness! Thank you for blessing our new beginning! 🙏❤️
+                {isHi
+                  ? `सुखद दाम्पत्य जीवन का ${marriedDays}वाँ दिवस! नवजीवन को आशीर्वाद देने के लिए हृदय से धन्यवाद! 🙏❤️`
+                  : `Day ${marriedDays} of blissful togetherness! Thank you for blessing our new beginning! 🙏❤️`}
               </p>
             </div>
           ) : (
             <>
               {isOngoing && (
-                <p className="ongoing-banner">🪔 Sacred Wedding Celebrations Are Happening Now! ✨</p>
+                <p className="ongoing-banner">
+                  {isHi ? '🪔 शुभ विवाह के मांगलिक उत्सव चल रहे हैं! ✨' : '🪔 Sacred Wedding Celebrations Are Happening Now! ✨'}
+                </p>
               )}
-              <div className="countdown-grid" aria-label="Countdown to Wedding Celebration">
+              <div className="countdown-grid" aria-label={isHi ? 'शुभ विवाह शेष समय' : 'Countdown to Wedding Celebration'}>
                 {units.map((u, idx) => (
                   <div
                     key={u.label}
@@ -137,7 +182,15 @@ export default function HeroSection({ scrollY, phase }) {
       </div>
 
       <div className="scroll-cue" style={{ opacity: Math.max(0, 1 - heroProgress * 3) }}>
-        <span>{isMarried ? 'Scroll down to relive our wedding memories' : 'Scroll down to explore the celebrations'}</span>
+        <span>
+          {isMarried
+            ? isHi
+              ? 'विवाह की मधुर स्मृतियाँ देखने हेतु नीचे स्क्रॉल करें'
+              : 'Scroll down to relive our wedding memories'
+            : isHi
+              ? 'समारोह देखने हेतु नीचे स्क्रॉल करें'
+              : 'Scroll down to explore the celebrations'}
+        </span>
         <div className="scroll-mouse">
           <div className="scroll-wheel" />
         </div>

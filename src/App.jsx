@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { getEffectiveNow, getWeddingPhase } from './data/weddingData';
 import Scene3DBackground from './components/Scene3DBackground';
 import DharmikMusic from './components/DharmikMusic';
+import LanguageToggle from './components/LanguageToggle';
 import EnvelopeIntro from './components/EnvelopeIntro';
 import HeroSection from './components/HeroSection';
 import CouplePatrika from './components/CouplePatrika';
@@ -13,6 +14,7 @@ import BlessingsFooter from './components/BlessingsFooter';
 export default function App() {
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
+  const [lang, setLang] = useState('en');
   const [scrollY, setScrollY] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [phase, setPhase] = useState(() => getWeddingPhase(getEffectiveNow()));
@@ -49,25 +51,27 @@ export default function App() {
   }, [envelopeOpened]);
 
   return (
-    <div className="wedding-app">
+    <div className="wedding-app" data-lang={lang}>
       <Scene3DBackground scrollProgress={scrollProgress} />
-      <DharmikMusic playing={musicPlaying} onToggle={() => setMusicPlaying((p) => !p)} />
+      <DharmikMusic playing={musicPlaying} />
+      <LanguageToggle lang={lang} onChange={setLang} />
 
       {!envelopeOpened ? (
         <EnvelopeIntro
+          lang={lang}
           onFirstInteract={() => setMusicPlaying(true)}
           onOpenComplete={() => setEnvelopeOpened(true)}
         />
       ) : (
         <div className="invitation-reveal">
           <main className="main-content">
-            <HeroSection scrollY={scrollY} phase={phase} />
-            <CouplePatrika phase={phase} />
-            <EventsTimeline phase={phase} />
-            <VenuesSection />
-            <RsvpInvitation phase={phase} />
+            <HeroSection scrollY={scrollY} phase={phase} lang={lang} />
+            <CouplePatrika phase={phase} lang={lang} />
+            <EventsTimeline phase={phase} lang={lang} />
+            <VenuesSection lang={lang} />
+            <RsvpInvitation phase={phase} lang={lang} />
           </main>
-          <BlessingsFooter phase={phase} />
+          <BlessingsFooter phase={phase} lang={lang} />
         </div>
       )}
     </div>

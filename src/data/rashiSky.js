@@ -20,7 +20,7 @@ export const RASHI_CONSTELLATIONS = [
     stars: [
       [-0.68, -0.45, 2.5],
       [-0.25, -0.12, 2.8],
-      [0.02, 0.05, 3.6], // Aldebaran / Rohini
+      [0.02, 0.05, 3.6],
       [0.35, -0.22, 2.6],
       [0.7, -0.42, 2.3],
       [0.28, 0.35, 2.4],
@@ -51,7 +51,7 @@ export const RASHI_CONSTELLATIONS = [
     english: 'Cancer',
     stars: [
       [0.0, -0.55, 2.6],
-      [-0.04, -0.08, 3.1], // Pushya
+      [-0.04, -0.08, 3.1],
       [-0.48, 0.42, 2.7],
       [0.45, 0.38, 2.5],
     ],
@@ -66,7 +66,7 @@ export const RASHI_CONSTELLATIONS = [
       [-0.58, -0.42, 2.6],
       [-0.68, -0.15, 2.4],
       [-0.45, 0.08, 2.8],
-      [-0.48, 0.38, 3.6], // Magha / Regulus
+      [-0.48, 0.38, 3.6],
       [0.12, 0.28, 2.6],
       [0.28, -0.05, 2.7],
       [0.68, 0.16, 3.2],
@@ -83,7 +83,7 @@ export const RASHI_CONSTELLATIONS = [
       [-0.25, -0.12, 2.8],
       [0.12, -0.35, 2.5],
       [0.18, 0.18, 2.7],
-      [0.58, 0.42, 3.7], // Chitra / Spica
+      [0.58, 0.42, 3.7],
       [-0.3, 0.4, 2.4],
     ],
     edges: [[0, 1], [1, 2], [1, 3], [3, 4], [1, 5]],
@@ -111,7 +111,7 @@ export const RASHI_CONSTELLATIONS = [
       [-0.55, -0.42, 2.7],
       [-0.62, -0.12, 2.6],
       [-0.48, 0.14, 2.5],
-      [-0.22, -0.12, 3.7], // Jyeshtha / Antares
+      [-0.22, -0.12, 3.7],
       [0.08, 0.12, 2.6],
       [0.22, 0.42, 2.7],
       [0.48, 0.48, 2.9],
@@ -175,13 +175,34 @@ export const RASHI_CONSTELLATIONS = [
       [-0.6, -0.32, 2.5],
       [-0.45, -0.46, 2.6],
       [-0.25, -0.15, 2.4],
-      [0.05, 0.35, 3.2], // Alrescha knot
+      [0.05, 0.35, 3.2],
       [0.38, 0.12, 2.5],
       [0.62, -0.12, 2.8],
       [0.52, 0.28, 2.6],
     ],
     edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 4]],
   },
+];
+
+// Saptarishi Mandal (Big Dipper / Seven Sages) northern celestial constellation
+export const SAPTARISHI_STARS = [
+  [-0.78, -0.16, 2.8],
+  [-0.48, -0.24, 2.9],
+  [-0.22, -0.14, 2.8],
+  [0.04, 0.02, 3.1],
+  [0.14, 0.34, 2.9],
+  [0.54, 0.30, 3.0],
+  [0.62, -0.02, 3.2],
+];
+
+export const SAPTARISHI_EDGES = [
+  [0, 1],
+  [1, 2],
+  [2, 3],
+  [3, 4],
+  [4, 5],
+  [5, 6],
+  [6, 3],
 ];
 
 export const NAKSHATRAS = [
@@ -232,6 +253,7 @@ export function getTodaysCelestialInfo(date = new Date()) {
   return {
     siderealLon,
     rashiIndex,
+    nakshatraIndex,
     rashi: RASHI_CONSTELLATIONS[rashiIndex],
     nakshatra: NAKSHATRAS[nakshatraIndex],
   };

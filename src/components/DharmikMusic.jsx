@@ -1,26 +1,26 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 // Raga Bhupali (Sa Re Ga Pa Dha Sa') in C#: serene, devotional, auspicious mangalik notes
 const BHUPALI_PHRASE = [
-  277.18, // Sa
-  311.13, // Re
-  349.23, // Ga
-  415.30, // Pa
-  349.23, // Ga
-  311.13, // Re
-  277.18, // Sa
-  415.30, // Pa
-  466.16, // Dha
-  554.37, // Sa'
-  466.16, // Dha
-  415.30, // Pa
-  349.23, // Ga
-  311.13, // Re
-  277.18, // Sa
-  null,   // gentle breath pause
+  277.18,
+  311.13,
+  349.23,
+  415.30,
+  349.23,
+  311.13,
+  277.18,
+  415.30,
+  466.16,
+  554.37,
+  466.16,
+  415.30,
+  349.23,
+  311.13,
+  277.18,
+  null,
 ];
 
-export default function DharmikMusic({ playing, onToggle }) {
+export default function DharmikMusic({ playing }) {
   const engineRef = useRef(null);
 
   useEffect(() => {
@@ -46,7 +46,6 @@ export default function DharmikMusic({ playing, onToggle }) {
       master.connect(warmthFilter);
       warmthFilter.connect(ctx.destination);
 
-      // Soft Tanpura Drone (Sa - Pa - Sa)
       const droneFreqs = [
         { freq: 138.59, vol: 0.16, type: 'sine' },
         { freq: 207.65, vol: 0.11, type: 'triangle' },
@@ -65,7 +64,6 @@ export default function DharmikMusic({ playing, onToggle }) {
         return osc;
       });
 
-      // Gentle Santoor / Temple Chime melodic plucks
       let step = 0;
       const playNote = () => {
         if (!engineRef.current) return;
@@ -107,11 +105,7 @@ export default function DharmikMusic({ playing, onToggle }) {
       playNote();
       const timer = setInterval(playNote, 1250);
 
-      engineRef.current = {
-        ctx,
-        timer,
-        droneOscs,
-      };
+      engineRef.current = { ctx, timer, droneOscs };
     };
 
     const stopAudio = () => {
@@ -138,16 +132,5 @@ export default function DharmikMusic({ playing, onToggle }) {
     };
   }, [playing]);
 
-  return (
-    <button
-      type="button"
-      className={`music-corner-btn ${playing ? 'is-playing' : ''}`}
-      onClick={onToggle}
-      aria-label={playing ? 'Mute background music' : 'Play background music'}
-      title={playing ? 'Mute dharmik background music' : 'Play dharmik background music'}
-    >
-      <span aria-hidden="true">{playing ? '🔔' : '🔇'}</span>
-      <span className="music-corner-label">{playing ? 'Tune' : 'Tune Off'}</span>
-    </button>
-  );
+  return null;
 }

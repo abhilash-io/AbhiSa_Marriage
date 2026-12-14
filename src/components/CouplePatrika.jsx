@@ -2,12 +2,13 @@ import React, { useRef, useState } from 'react';
 import { COUPLE } from '../data/weddingData';
 import { FloralCorner, MandalaCrest } from './WeddingIcons';
 
-export default function CouplePatrika({ phase }) {
+export default function CouplePatrika({ phase, lang = 'en' }) {
   const cardRef = useRef(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
   const [opened, setOpened] = useState(false);
 
   const isMarried = phase === 'married';
+  const isHi = lang === 'hi';
 
   const handlePointerMove = (e) => {
     const el = cardRef.current;
@@ -28,16 +29,40 @@ export default function CouplePatrika({ phase }) {
     <section id="nimantran" className="patrika-section">
       <div className="section-header">
         <span className="section-eyebrow">
-          {isMarried ? 'With Heartfelt Gratitude' : 'Cordial Family Invitation'}
+          {isMarried
+            ? isHi
+              ? 'हार्दिक आभार एवं धन्यवाद'
+              : 'With Heartfelt Gratitude'
+            : isHi
+              ? 'सपरिवार स्नेह निमंत्रण'
+              : 'Cordial Family Invitation'}
         </span>
         <h2 className="section-title">
-          {isMarried ? 'Thank You for Your Blessings' : 'With Blessings of Both Families'}
+          {isMarried
+            ? isHi
+              ? 'आपके आशीर्वाद हेतु हृदय से धन्यवाद'
+              : 'Thank You for Your Blessings'
+            : isHi
+              ? 'दोनों परिवारों के स्नेह व आशीर्वाद सहित'
+              : 'With Blessings of Both Families'}
         </h2>
         <p className="section-subtitle">
           {isMarried ? (
+            isHi ? (
+              <>
+                <strong>{COUPLE.groomHindi}</strong> एवं <strong>{COUPLE.brideHindi}</strong> के पावन परिणय को
+                आशीर्वाद व स्नेह से सजाने के लिए दोनों परिवार हृदय से आभारी हैं।
+              </>
+            ) : (
+              <>
+                Our families extend sincere gratitude to everyone who graced and blessed the sacred union of{' '}
+                <strong>{COUPLE.groom}</strong> &amp; <strong>{COUPLE.bride}</strong>.
+              </>
+            )
+          ) : isHi ? (
             <>
-              Our families extend sincere gratitude to everyone who graced and blessed the sacred union of{' '}
-              <strong>{COUPLE.groom}</strong> &amp; <strong>{COUPLE.bride}</strong>.
+              माता-पिता एवं परिवारजनों के स्नेहिल आशीर्वाद के साथ हम आपको <strong>{COUPLE.groomHindi}</strong> एवं{' '}
+              <strong>{COUPLE.brideHindi}</strong> के शुभ विवाह में सपरिवार सादर आमंत्रित करते हैं।
             </>
           ) : (
             <>
@@ -50,12 +75,13 @@ export default function CouplePatrika({ phase }) {
 
       <div className="families-grid">
         <div className="family-card">
-          <span className="family-role">Groom’s Family</span>
-          <h3 className="family-person">{COUPLE.groom}</h3>
+          <span className="family-role">{isHi ? 'वर पक्ष' : 'Groom’s Family'}</span>
+          <h3 className="family-person">{isHi ? COUPLE.groomHindi : COUPLE.groom}</h3>
           <p className="family-parents">
-            Beloved Son of
+            {isHi ? 'सुपुत्र' : 'Beloved Son of'}
             <br />
-            <strong>{COUPLE.groomMother}</strong> &amp; <strong>{COUPLE.groomFather}</strong>
+            <strong>{isHi ? COUPLE.groomMotherHindi : COUPLE.groomMother}</strong> &amp;{' '}
+            <strong>{isHi ? COUPLE.groomFatherHindi : COUPLE.groomFather}</strong>
           </p>
         </div>
 
@@ -64,12 +90,13 @@ export default function CouplePatrika({ phase }) {
         </div>
 
         <div className="family-card">
-          <span className="family-role">Bride’s Family</span>
-          <h3 className="family-person">{COUPLE.bride}</h3>
+          <span className="family-role">{isHi ? 'वधू पक्ष' : 'Bride’s Family'}</span>
+          <h3 className="family-person">{isHi ? COUPLE.brideHindi : COUPLE.bride}</h3>
           <p className="family-parents">
-            Beloved Daughter of
+            {isHi ? 'सुपुत्री' : 'Beloved Daughter of'}
             <br />
-            <strong>{COUPLE.brideMother}</strong> &amp; <strong>{COUPLE.brideFather}</strong>
+            <strong>{isHi ? COUPLE.brideMotherHindi : COUPLE.brideMother}</strong> &amp;{' '}
+            <strong>{isHi ? COUPLE.brideFatherHindi : COUPLE.brideFather}</strong>
           </p>
         </div>
       </div>
@@ -83,7 +110,7 @@ export default function CouplePatrika({ phase }) {
           onClick={() => setOpened((f) => !f)}
           role="button"
           tabIndex={0}
-          aria-label="Wedding invitation card"
+          aria-label={isHi ? 'विवाह निमंत्रण पत्रिका' : 'Wedding invitation card'}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
@@ -94,7 +121,6 @@ export default function CouplePatrika({ phase }) {
             transform: `perspective(1400px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry + (opened ? 180 : 0)}deg)`,
           }}
         >
-          {/* FRONT FACE */}
           <div className="patrika-face patrika-front">
             <div
               className="patrika-glare"
@@ -116,13 +142,22 @@ export default function CouplePatrika({ phase }) {
               </p>
               <div className="patrika-monogram-3d">{COUPLE.monogram}</div>
               <h3 className="patrika-names">
-                {COUPLE.groom} <span>&amp;</span> {COUPLE.bride}
+                {isHi ? (
+                  <>
+                    {COUPLE.groomHindi} <span>संग</span> {COUPLE.brideHindi}
+                  </>
+                ) : (
+                  <>
+                    {COUPLE.groom} <span>&amp;</span> {COUPLE.bride}
+                  </>
+                )}
               </h3>
-              <p className="patrika-dates">{COUPLE.dateSpan} • Rewa (M.P.)</p>
+              <p className="patrika-dates">
+                {isHi ? `${COUPLE.dateSpanHindi} • रीवा (म.प्र.)` : `${COUPLE.dateSpan} • Rewa (M.P.)`}
+              </p>
             </div>
           </div>
 
-          {/* BACK FACE */}
           <div className="patrika-face patrika-back">
             <div
               className="patrika-glare"
@@ -137,33 +172,49 @@ export default function CouplePatrika({ phase }) {
 
             <div className="patrika-back-inner">
               <span className="patrika-back-kicker">
-                {isMarried ? 'With Eternal Gratitude • Rewa (M.P.)' : 'Sneha Nimantran • Rewa (M.P.)'}
+                {isMarried
+                  ? isHi
+                    ? 'हार्दिक आभार सहित • रीवा (म.प्र.)'
+                    : 'With Eternal Gratitude • Rewa (M.P.)'
+                  : isHi
+                    ? 'स्नेह निमंत्रण • रीवा (म.प्र.)'
+                    : 'Sneha Nimantran • Rewa (M.P.)'}
               </span>
               <h3 className="patrika-back-heading">
-                {isMarried ? 'Forever Grateful' : 'With Joy & Gratitude'}
+                {isMarried
+                  ? isHi
+                    ? 'सदैव आभारी'
+                    : 'Forever Grateful'
+                  : isHi
+                    ? 'सादर आमंत्रण'
+                    : 'With Joy & Gratitude'}
               </h3>
               <p className="patrika-verse">
                 {isMarried
-                  ? 'Thank you for showering your love, laughter, and sacred blessings across Tilakotsav, Haldi & Mehndi, the Barat, Brahm Muhurat Phere, and Bidai. Your warmth will be cherished forever.'
-                  : 'Your presence, laughter, and blessings will make every sacred moment unforgettable, from Tilakotsav at Gayatri Nagar to the grand Barat, Brahm Muhurat Phere, and Bidai at Shradha Marriage Garden.'}
+                  ? isHi
+                    ? 'तिलकोत्सव, हल्दी-मेहंदी, भव्य बारात, ब्रह्म मुहूर्त के पावन फेरों और विदाई में आपके स्नेह और शुभाशीष के लिए हृदय से धन्यवाद। आपका प्रेम सदैव स्मरणीय रहेगा।'
+                    : 'Thank you for showering your love, laughter, and sacred blessings across Tilakotsav, Haldi & Mehndi, the Barat, Brahm Muhurat Phere, and Bidai. Your warmth will be cherished forever.'
+                  : isHi
+                    ? 'गायत्री नगर में तिलकोत्सव से लेकर श्रद्धा मैरिज गार्डन में भव्य बारात, ब्रह्म मुहूर्त फेरे और विदाई तक आपकी गरिमामयी उपस्थिति व आशीर्वाद प्रत्येक पल को अविस्मरणीय बनाएंगे।'
+                    : 'Your presence, laughter, and blessings will make every sacred moment unforgettable, from Tilakotsav at Gayatri Nagar to the grand Barat, Brahm Muhurat Phere, and Bidai at Shradha Marriage Garden.'}
               </p>
 
               <div className="patrika-mini-schedule">
                 <div>
-                  <strong>26 Jan • 7:00 PM</strong>
-                  <span>Tilakotsav</span>
+                  <strong>{isHi ? '26 जन. • सायं 7:00' : '26 Jan • 7:00 PM'}</strong>
+                  <span>{isHi ? 'तिलकोत्सव' : 'Tilakotsav'}</span>
                 </div>
                 <div>
-                  <strong>27 Jan</strong>
-                  <span>Haldi &amp; Mehndi</span>
+                  <strong>{isHi ? '27 जनवरी' : '27 Jan'}</strong>
+                  <span>{isHi ? 'हल्दी एवं मेहंदी' : 'Haldi & Mehndi'}</span>
                 </div>
                 <div>
-                  <strong>28 Jan • 6:00 PM</strong>
-                  <span>Barat Prasthan</span>
+                  <strong>{isHi ? '28 जन. • सायं 6:00' : '28 Jan • 6:00 PM'}</strong>
+                  <span>{isHi ? 'बारात प्रस्थान' : 'Barat Prasthan'}</span>
                 </div>
                 <div>
-                  <strong>29 Jan • Dawn</strong>
-                  <span>Brahm Muhurat Phere &amp; Bidai</span>
+                  <strong>{isHi ? '29 जन. • ब्रह्म मुहूर्त' : '29 Jan • Dawn'}</strong>
+                  <span>{isHi ? 'फेरे एवं विदाई' : 'Brahm Muhurat Phere & Bidai'}</span>
                 </div>
               </div>
             </div>

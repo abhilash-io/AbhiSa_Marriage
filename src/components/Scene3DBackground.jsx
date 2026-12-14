@@ -1,5 +1,10 @@
 import React, { useEffect, useRef } from 'react';
-import { RASHI_CONSTELLATIONS, getTodaysCelestialInfo } from '../data/rashiSky';
+import {
+  RASHI_CONSTELLATIONS,
+  SAPTARISHI_EDGES,
+  SAPTARISHI_STARS,
+  getTodaysCelestialInfo,
+} from '../data/rashiSky';
 
 export default function Scene3DBackground({ scrollProgress }) {
   const canvasRef = useRef(null);
@@ -47,16 +52,16 @@ export default function Scene3DBackground({ scrollProgress }) {
 
     const celestial = getTodaysCelestialInfo(new Date());
     const activeRashiIdx = celestial.rashiIndex;
+    const activeNakIdx = celestial.nakshatraIndex;
 
-    // Background deep-sky Nakshatra stars & golden stardust
-    const skyStars = Array.from({ length: 165 }, (_, i) => ({
-      x: (Math.random() - 0.5) * 1800,
-      y: (Math.random() - 0.5) * 1300,
+    const skyStars = Array.from({ length: 170 }, (_, i) => ({
+      x: (Math.random() - 0.5) * 1900,
+      y: (Math.random() - 0.5) * 1400,
       z: Math.random() * 1100 + 140,
-      size: Math.random() * 2.2 + 0.8,
-      speedZ: Math.random() * 0.25 + 0.08,
+      size: Math.random() * 2.1 + 0.7,
+      speedZ: Math.random() * 0.22 + 0.06,
       phase: Math.random() * Math.PI * 2,
-      kind: i % 7 === 0 ? 'petal' : i % 4 === 0 ? 'gold' : 'star',
+      kind: i % 8 === 0 ? 'petal' : i % 4 === 0 ? 'gold' : 'star',
     }));
 
     const project3D = (x, y, z, fov = 680) => {
@@ -78,6 +83,28 @@ export default function Scene3DBackground({ scrollProgress }) {
       return { x: x3, y: y3, z: z2 };
     };
 
+    const drawStarSparkle = (sx, sy, radius, alpha) => {
+      const glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, radius * 5.6);
+      glow.addColorStop(0, `rgba(255, 246, 204, ${alpha * 0.75})`);
+      glow.addColorStop(0.4, `rgba(246, 226, 122, ${alpha * 0.26})`);
+      glow.addColorStop(1, 'rgba(246, 226, 122, 0)');
+      ctx.beginPath();
+      ctx.arc(sx, sy, radius * 5.6, 0, Math.PI * 2);
+      ctx.fillStyle = glow;
+      ctx.fill();
+
+      // Subtle 4-point Nakshatra star cross-glint
+      const spike = radius * 3.4;
+      ctx.beginPath();
+      ctx.moveTo(sx - spike, sy);
+      ctx.lineTo(sx + spike, sy);
+      ctx.moveTo(sx, sy - spike);
+      ctx.lineTo(sx, sy + spike);
+      ctx.strokeStyle = `rgba(255, 246, 204, ${alpha * 0.55})`;
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+    };
+
     let t = 0;
     const render = () => {
       t += 1;
@@ -90,34 +117,118 @@ export default function Scene3DBackground({ scrollProgress }) {
 
       ctx.clearRect(0, 0, width, height);
 
-      const scrollAngle = s.scrollY * 0.0009;
-      const skyRx = s.mouseY * 0.14 + Math.sin(t * 0.004) * 0.04;
-      const skyRy = s.mouseX * 0.18 + scrollAngle * 0.6;
-      const skyRz = t * 0.00045 + scrollAngle * 0.2;
+      const isMobile = width < 680;
+      const scrollAngle = s.scrollY * 0.001;
+      const gentleDrift = Math.sin(t * 0.004) * 0.06;
+      const skyRx = s.mouseY * 0.14 + gentleDrift + (isMobile ? 0.16 : 0.08);
+      const skyRy = s.mouseX * 0.18 + scrollAngle * 0.65 + t * 0.00025;
+      const skyRz = t * 0.00035 + scrollAngle * 0.22;
 
-      // 1. Surrounding 12-Rashi Bhachakra (Celestial Zodiac Wheel) in deep 3D space
-      const wheelRadius = Math.min(width, height) * 0.52 + 220;
+      // 1. 27-Nakshatra Celestial Ecliptic Ring (Taramandal Wheel)
+      const bhachakraRadius = isMobile ? width * 0.52 : Math.min(width, height) * 0.48 + 160;
+      const nakPts = [];
+      for (let n = 0; n < 27; n++) {
+        const ang = ((n - activeNakIdx) / 27) * Math.PI * 2 + scrollAngle * 0.35 + t * 0.0002;
+        const bx = Math.sin(ang) * bhachakraRadius;
+        const by = Math.cos(ang) * (bhachakraRadius * (isMobile ? 0.46 : 0.34)) - (isMobile ? height * 0.14 : 20);
+        const bz = 360 + Math.cos(ang) * 180;
+        const proj = project3D(bx - s.mouseX * 55, by - s.mouseY * 45, bz);
+        nakPts.push({ ...proj, isCurrent: n === activeNakIdx, idx: n });
+      }
+
+      // Faint Bhachakra orbital path
+      ctx.beginPath();
+      nakPts.forEach((p, i) => {
+        if (i === 0) ctx.moveTo(p.sx, p.sy);
+        else ctx.lineTo(p.sx, p.sy);
+      });
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.11)';
+      ctx.setLineDash([4, 7]);
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 27 Nakshatra beads along the wheel
+      nakPts.forEach((p) => {
+        const r = (p.isCurrent ? 3.2 : 1.35) * p.scale;
+        if (p.isCurrent) {
+          drawStarSparkle(p.sx, p.sy, r, 0.88);
+        }
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, Math.max(0.9, r), 0, Math.PI * 2);
+        ctx.fillStyle = p.isCurrent ? 'rgba(255, 245, 200, 0.92)' : 'rgba(246, 226, 122, 0.34)';
+        ctx.fill();
+      });
+
+      // 2. Saptarishi Mandal (Seven Sages) in the upper celestial dome
+      const saptaScale = isMobile ? width * 0.24 : Math.min(width, height) * 0.2;
+      const saptaCenterX = isMobile ? -width * 0.22 : -width * 0.28;
+      const saptaCenterY = isMobile ? -height * 0.32 : -height * 0.26;
+      const saptaProj = SAPTARISHI_STARS.map(([sxNorm, syNorm, mag], idx) => {
+        const rot = rotatePoint(
+          sxNorm * saptaScale,
+          syNorm * saptaScale,
+          Math.cos(idx) * 18,
+          skyRx * 0.5,
+          skyRy * 0.4,
+          0.12
+        );
+        return {
+          ...project3D(saptaCenterX + rot.x - s.mouseX * 45, saptaCenterY + rot.y - s.mouseY * 35, 290 + rot.z),
+          mag,
+        };
+      });
+
+      ctx.beginPath();
+      SAPTARISHI_EDGES.forEach(([a, b]) => {
+        ctx.moveTo(saptaProj[a].sx, saptaProj[a].sy);
+        ctx.lineTo(saptaProj[b].sx, saptaProj[b].sy);
+      });
+      ctx.strokeStyle = 'rgba(255, 240, 194, 0.16)';
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+
+      saptaProj.forEach((p, idx) => {
+        const r = p.mag * 0.85 * p.scale;
+        const alpha = 0.68 + Math.sin(t * 0.03 + idx) * 0.18;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, Math.max(1, r), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 245, 214, ${alpha})`;
+        ctx.fill();
+      });
+
+      // 3. Today's Prominent Rashi Constellation + Surrounding 11 Zodiac Rashis
+      const wheelRadius = isMobile ? width * 0.44 + 80 : Math.min(width, height) * 0.5 + 190;
       RASHI_CONSTELLATIONS.forEach((rashi, idx) => {
         const isToday = idx === activeRashiIdx;
         const sectorAngle = ((idx - activeRashiIdx) / 12) * Math.PI * 2 + scrollAngle * 0.45 + t * 0.00025;
 
-        // Place today's Rashi prominently in the celestial dome, others along the ecliptic ring
-        const centerX = isToday ? -s.mouseX * 40 : Math.sin(sectorAngle) * wheelRadius;
-        const centerY = isToday ? -height * 0.12 - s.mouseY * 30 : Math.cos(sectorAngle) * (wheelRadius * 0.34) - 40;
-        const centerZ = isToday ? 160 : 540 + Math.cos(sectorAngle) * 260;
+        const centerX = isToday
+          ? (isMobile ? width * 0.14 : width * 0.16) - s.mouseX * 42
+          : Math.sin(sectorAngle) * wheelRadius - s.mouseX * 30;
+        const centerY = isToday
+          ? (isMobile ? -height * 0.24 : -height * 0.14) - s.mouseY * 32
+          : Math.cos(sectorAngle) * (wheelRadius * 0.36) - (isMobile ? height * 0.1 : 30);
+        const centerZ = isToday ? 150 : 540 + Math.cos(sectorAngle) * 230;
 
-        const constellationScale = isToday ? Math.min(width, height) * 0.24 : 78;
+        const constellationScale = isToday
+          ? isMobile
+            ? width * 0.34
+            : Math.min(width, height) * 0.27
+          : isMobile
+            ? 56
+            : 84;
 
         const projectedStars = rashi.stars.map(([sxNorm, syNorm, mag], sIdx) => {
           const lx = sxNorm * constellationScale;
           const ly = syNorm * constellationScale;
-          const lz = Math.sin(sIdx * 1.7 + idx) * (isToday ? 26 : 12);
+          const lz = Math.sin(sIdx * 1.7 + idx) * (isToday ? 28 : 12);
           const rot = rotatePoint(lx, ly, lz, skyRx, skyRy, skyRz * (isToday ? 0.5 : 1));
           const proj = project3D(centerX + rot.x, centerY + rot.y, centerZ + rot.z);
           return { ...proj, mag, twinkle: Math.sin(t * 0.04 + sIdx * 1.9 + idx) * 0.22 + 0.78 };
         });
 
-        // Draw delicate sacred constellation lines
         ctx.beginPath();
         rashi.edges.forEach(([a, b]) => {
           const pa = projectedStars[a];
@@ -126,24 +237,16 @@ export default function Scene3DBackground({ scrollProgress }) {
           ctx.moveTo(pa.sx, pa.sy);
           ctx.lineTo(pb.sx, pb.sy);
         });
-        ctx.strokeStyle = isToday ? 'rgba(246, 226, 122, 0.26)' : 'rgba(212, 175, 55, 0.08)';
-        ctx.lineWidth = isToday ? 1.25 : 0.7;
+        ctx.strokeStyle = isToday ? 'rgba(246, 226, 122, 0.34)' : 'rgba(212, 175, 55, 0.1)';
+        ctx.lineWidth = isToday ? 1.3 : 0.75;
         ctx.stroke();
 
-        // Draw luminous Rashi stars with soft starlight aura
         projectedStars.forEach((p) => {
-          const r = (isToday ? p.mag * 1.15 : p.mag * 0.7) * p.scale;
-          const alpha = (isToday ? 0.92 : 0.36) * p.twinkle;
+          const r = (isToday ? p.mag * 1.2 : p.mag * 0.72) * p.scale;
+          const alpha = (isToday ? 0.94 : 0.42) * p.twinkle;
 
-          if (isToday) {
-            const glow = ctx.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, r * 5.2);
-            glow.addColorStop(0, `rgba(255, 244, 194, ${alpha * 0.65})`);
-            glow.addColorStop(0.45, `rgba(246, 226, 122, ${alpha * 0.22})`);
-            glow.addColorStop(1, 'rgba(246, 226, 122, 0)');
-            ctx.beginPath();
-            ctx.arc(p.sx, p.sy, r * 5.2, 0, Math.PI * 2);
-            ctx.fillStyle = glow;
-            ctx.fill();
+          if (isToday && p.mag >= 2.8) {
+            drawStarSparkle(p.sx, p.sy, r, alpha);
           }
 
           ctx.beginPath();
@@ -155,15 +258,15 @@ export default function Scene3DBackground({ scrollProgress }) {
         });
       });
 
-      // 2. Subtle Nakshatra Starfield & Floating Gold Dust
+      // 4. Deep-sky Nakshatra Starfield & Floating Gold Dust
       skyStars.forEach((pt) => {
         pt.z -= pt.speedZ + Math.abs(scrollVelocity) * 0.35;
         pt.y += Math.sin(t * 0.015 + pt.phase) * 0.25 - scrollVelocity * 0.1;
 
         if (pt.z < 60) {
           pt.z = 1220;
-          pt.x = (Math.random() - 0.5) * 1800;
-          pt.y = (Math.random() - 0.5) * 1300;
+          pt.x = (Math.random() - 0.5) * 1900;
+          pt.y = (Math.random() - 0.5) * 1400;
         }
 
         const parallaxX = pt.x - s.mouseX * 120;
@@ -182,7 +285,7 @@ export default function Scene3DBackground({ scrollProgress }) {
           ctx.rotate(t * 0.016 + pt.phase);
           ctx.beginPath();
           ctx.ellipse(0, 0, r * 2.1, r * 1.0, 0, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(245, 166, 35, ${alpha * 0.55})`;
+          ctx.fillStyle = `rgba(245, 166, 35, ${alpha * 0.52})`;
           ctx.fill();
           ctx.restore();
         } else if (pt.kind === 'gold') {
