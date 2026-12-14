@@ -49,7 +49,9 @@
             })
           );
 
-          const prelude = 'const { useState, useEffect, useRef, useCallback, useMemo, Fragment } = React;\n';
+          const prelude =
+            'const { useState, useEffect, useRef, useCallback, useMemo, Fragment } = React;\n' +
+            'const { createPortal } = ReactDOM;\n';
           const mount = '\nReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));';
           const combined = prelude + sources.join('\n\n') + mount;
           const compiled = Babel.transform(combined, {
